@@ -1,0 +1,9 @@
+# Placeholder for Model Bundle version 1
+# Contains:
+# - manifest.json
+# - place_index.json
+# - feature_spec.json
+# - model weights (.onnx)
+# - metrics.json
+# - shap_global.json
+# - train_stats/

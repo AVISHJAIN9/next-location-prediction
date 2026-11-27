@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://api-domain-placeholder.vercel.app/api/$1"
+    }
+  ]
+}
