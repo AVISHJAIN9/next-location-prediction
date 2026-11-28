@@ -1,0 +1,521 @@
+{
+  "screenshots": [
+    {
+      "id": "login",
+      "file": "login.webp",
+      "title": "Login Studio & Persona Switcher",
+      "route": "/login",
+      "viewport": "1440x900@2x",
+      "size_bytes": 57822,
+      "size_kb": 56.5,
+      "callouts": [
+        {
+          "num": 1,
+          "label": "Email Input",
+          "selector": "input[type=\"email\"]",
+          "visible": true,
+          "action": "Enter user email"
+        },
+        {
+          "num": 2,
+          "label": "Password Input",
+          "selector": "input[type=\"password\"]",
+          "visible": true,
+          "action": "Enter password"
+        },
+        {
+          "num": 3,
+          "label": "Sign In Submit",
+          "selector": "button[type=\"submit\"]",
+          "visible": true,
+          "action": "POST /auth/login"
+        },
+        {
+          "num": 4,
+          "label": "Create Account Link",
+          "selector": "a[href=\"/register\"]",
+          "visible": true,
+          "action": "Navigate to /register"
+        },
+        {
+          "num": 5,
+          "label": "Demo Persona Cards",
+          "selector": "button:has-text(\"Aarav Sharma\")",
+          "visible": true,
+          "action": "POST /auth/demo-switch/{id}"
+        }
+      ]
+    },
+    {
+      "id": "register",
+      "file": "register.webp",
+      "title": "Account Registration Studio",
+      "route": "/register",
+      "viewport": "1440x900@2x",
+      "size_bytes": 52318,
+      "size_kb": 51.1,
+      "callouts": [
+        {
+          "num": 1,
+          "label": "Full Name Input",
+          "selector": "input[type=\"text\"]",
+          "visible": true,
+          "action": "Enter full name"
+        },
+        {
+          "num": 2,
+          "label": "Email Input",
+          "selector": "input[type=\"email\"]",
+          "visible": true,
+          "action": "Enter email"
+        },
+        {
+          "num": 3,
+          "label": "Password Input",
+          "selector": "input[type=\"password\"]",
+          "visible": true,
+          "action": "Enter >=6 char password"
+        },
+        {
+          "num": 4,
+          "label": "Create Account Button",
+          "selector": "button[type=\"submit\"]",
+          "visible": true,
+          "action": "POST /auth/register"
+        }
+      ]
+    },
+    {
+      "id": "predict_nyc",
+      "file": "predict_nyc.webp",
+      "title": "Prediction Studio (NYC_10 \u2014 3D Ensemble & SHAP)",
+      "route": "/predict",
+      "viewport": "1440x900@2x",
+      "size_bytes": 71142,
+      "size_kb": 69.5,
+      "callouts": [
+        {
+          "num": 1,
+          "label": "Model Duel Toggle",
+          "selector": "button:has-text(\"Model Duel\")",
+          "visible": true,
+          "action": "Toggle side-by-side v1.0 vs v2.0"
+        },
+        {
+          "num": 2,
+          "label": "Model Selector",
+          "selector": "select",
+          "visible": true,
+          "action": "Override active model adapter"
+        },
+        {
+          "num": 3,
+          "label": "Teleport Counterfactual",
+          "selector": "button:has-text(\"Teleport\")",
+          "visible": true,
+          "action": "Click map to override origin GPS"
+        },
+        {
+          "num": 4,
+          "label": "TOP-K Pill Selector",
+          "selector": "button:has-text(\"10\")",
+          "visible": true,
+          "action": "Switch top-K predictions (3/5/10)"
+        },
+        {
+          "num": 5,
+          "label": "37 Features Drawer Button",
+          "selector": "button:has-text(\"37 Features\")",
+          "visible": true,
+          "action": "Open JSON feature vector drawer"
+        },
+        {
+          "num": 6,
+          "label": "Run Inference Button",
+          "selector": "button:has-text(\"Run Inference\")",
+          "visible": true,
+          "action": "POST /predict"
+        },
+        {
+          "num": 7,
+          "label": "What-If Temporal Slider",
+          "selector": "button:has-text(\"Animate Day\")",
+          "visible": true,
+          "action": "Simulate hour/day counterfactual"
+        },
+        {
+          "num": 8,
+          "label": "Ranked Top-5 Stream",
+          "selector": "text=Ranked Destinations",
+          "visible": true,
+          "action": "Select ranked destination pin"
+        },
+        {
+          "num": 9,
+          "label": "SHAP Explainability Waterfall",
+          "selector": "text=SHAP Explainability Waterfall",
+          "visible": true,
+          "action": "XGBoost TreeSHAP contributions"
+        },
+        {
+          "num": 10,
+          "label": "Feedback Loop Widget",
+          "selector": "button:has-text(\"Wrong Destination\")",
+          "visible": true,
+          "action": "POST /feedback"
+        }
+      ]
+    },
+    {
+      "id": "map_nyc",
+      "file": "map_nyc.webp",
+      "title": "History Map & Trajectory Replay (NYC_10)",
+      "route": "/map",
+      "viewport": "1440x900@2x",
+      "size_bytes": 54402,
+      "size_kb": 53.1,
+      "callouts": [
+        {
+          "num": 1,
+          "label": "Venue Search Input",
+          "selector": "input[placeholder*=\"Search venue\" i]",
+          "visible": true,
+          "action": "GET /places/search"
+        },
+        {
+          "num": 2,
+          "label": "Radar Scan Pill",
+          "selector": "button:has-text(\"Radar Scan\")",
+          "visible": true,
+          "action": "Click map -> GET /places/nearby"
+        },
+        {
+          "num": 3,
+          "label": "Filters Toggle",
+          "selector": "button:has-text(\"Filters\")",
+          "visible": true,
+          "action": "Toggle category/date/weekday bar"
+        },
+        {
+          "num": 4,
+          "label": "Manual Check-in",
+          "selector": "button:has-text(\"Check-in\")",
+          "visible": true,
+          "action": "Open check-in modal -> POST /checkin"
+        },
+        {
+          "num": 5,
+          "label": "3D Telemetry HUD",
+          "selector": "text=NYC-3D",
+          "visible": true,
+          "action": "Display city, lat/lon, zoom, pitch"
+        },
+        {
+          "num": 6,
+          "label": "Timeline / Live Radar Tabs",
+          "selector": "button:has-text(\"Live Radar\")",
+          "visible": true,
+          "action": "Switch between Timeline & WebSocket Radar"
+        },
+        {
+          "num": 7,
+          "label": "Trajectory Replay Bar",
+          "selector": "button[title=\"Show All Visits\"]",
+          "visible": false,
+          "action": "Scrub chronological check-in replay"
+        }
+      ]
+    },
+    {
+      "id": "insights",
+      "file": "insights.webp",
+      "title": "Mobility DNA Studio (NYC_10)",
+      "route": "/insights",
+      "viewport": "1440x900@2x",
+      "size_bytes": 39570,
+      "size_kb": 38.6,
+      "callouts": [
+        {
+          "num": 1,
+          "label": "Re-compute DNA",
+          "selector": "button:has-text(\"Re-compute DNA\")",
+          "visible": true,
+          "action": "GET /history/{id}?limit=1000"
+        },
+        {
+          "num": 2,
+          "label": "Predictability Index Ring",
+          "selector": "text=Predictability Index",
+          "visible": true,
+          "action": "Shannon entropy predictability gauge"
+        },
+        {
+          "num": 3,
+          "label": "7x24 Circadian Rhythm Matrix",
+          "selector": "text=7\u00d724 Circadian Rhythm Matrix",
+          "visible": true,
+          "action": "Click slot -> /predict?simDay&simHour"
+        },
+        {
+          "num": 4,
+          "label": "Transition Flow Ribbons",
+          "selector": "text=Origin \u2192 Destination Transition Ribbons",
+          "visible": true,
+          "action": "Interactive P(B|A) SVG flow graph"
+        }
+      ]
+    },
+    {
+      "id": "dashboard_benchmarks",
+      "file": "dashboard_benchmarks.webp",
+      "title": "Model Telemetry & Benchmarks Tab",
+      "route": "/dashboard",
+      "viewport": "1440x900@2x",
+      "size_bytes": 49722,
+      "size_kb": 48.6,
+      "callouts": [
+        {
+          "num": 1,
+          "label": "KPI Overview Strip",
+          "selector": "text=Active Adapter",
+          "visible": true,
+          "action": "5 real-time telemetry KPI cards"
+        },
+        {
+          "num": 2,
+          "label": "Tab Navigation Pill Bar",
+          "selector": "button:has-text(\"Live Telemetry\")",
+          "visible": true,
+          "action": "Switch Benchmarks/Telemetry/Ops/Drift"
+        },
+        {
+          "num": 3,
+          "label": "Offline Benchmark Chart",
+          "selector": "text=Offline Benchmark Comparison",
+          "visible": true,
+          "action": "Grouped bar chart of 7 test_set_final models"
+        },
+        {
+          "num": 4,
+          "label": "A/B Experimentation Toggle",
+          "selector": "button:has-text(\"A/B Splitting\")",
+          "visible": true,
+          "action": "POST /admin/model-version"
+        }
+      ]
+    },
+    {
+      "id": "dashboard_telemetry",
+      "file": "dashboard_telemetry.webp",
+      "title": "System Telemetry (<300ms SLA) Tab",
+      "route": "/dashboard",
+      "viewport": "1440x900@2x",
+      "size_bytes": 56202,
+      "size_kb": 54.9,
+      "callouts": [
+        {
+          "num": 1,
+          "label": "Rolling Inference Stream",
+          "selector": "text=Live Rolling Inference Stream",
+          "visible": true,
+          "action": "Last 20 polls AreaChart"
+        },
+        {
+          "num": 2,
+          "label": "Latency Percentiles vs SLA",
+          "selector": "text=Latency Percentiles",
+          "visible": true,
+          "action": "p50/p95/p99 vs 300ms budget"
+        },
+        {
+          "num": 3,
+          "label": "Poll Now Trigger",
+          "selector": "button:has-text(\"Poll Now\")",
+          "visible": true,
+          "action": "GET /system/telemetry"
+        }
+      ]
+    },
+    {
+      "id": "dashboard_ops",
+      "file": "dashboard_ops.webp",
+      "title": "Model Ops, Hot-Swap & Batch Runner Tab",
+      "route": "/dashboard",
+      "viewport": "1440x900@2x",
+      "size_bytes": 61280,
+      "size_kb": 59.8,
+      "callouts": [
+        {
+          "num": 1,
+          "label": "Model Version Hot-Swap",
+          "selector": "text=Model Version Hot-Swap",
+          "visible": true,
+          "action": "POST /admin/model-version"
+        },
+        {
+          "num": 2,
+          "label": "Rebuild Local Feature Store",
+          "selector": "button:has-text(\"Rebuild Local Feature Store\")",
+          "visible": true,
+          "action": "POST /admin/retrain-trigger"
+        },
+        {
+          "num": 3,
+          "label": "Batch Prediction Runner",
+          "selector": "button:has-text(\"Run Batch\")",
+          "visible": true,
+          "action": "POST /predict/batch"
+        }
+      ]
+    },
+    {
+      "id": "dashboard_drift",
+      "file": "dashboard_drift.webp",
+      "title": "Data Drift (PSI/TVD) & Error Analysis Tab",
+      "route": "/dashboard",
+      "viewport": "1440x900@2x",
+      "size_bytes": 54538,
+      "size_kb": 53.3,
+      "callouts": [
+        {
+          "num": 1,
+          "label": "PSI Drift Gauge",
+          "selector": "text=Population Stability Index",
+          "visible": true,
+          "action": "Semicircular PSI gauge vs train split"
+        },
+        {
+          "num": 2,
+          "label": "Re-evaluate Drift",
+          "selector": "button:has-text(\"Re-evaluate Drift\")",
+          "visible": true,
+          "action": "GET /system/drift"
+        },
+        {
+          "num": 3,
+          "label": "Per-User Error Breakdown",
+          "selector": "text=Per-User Prediction & Error Analysis",
+          "visible": true,
+          "action": "GET /metrics/error-analysis"
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "file": "privacy.webp",
+      "title": "Privacy & Local Data Vault",
+      "route": "/privacy",
+      "viewport": "1440x900@2x",
+      "size_bytes": 61512,
+      "size_kb": 60.1,
+      "callouts": [
+        {
+          "num": 1,
+          "label": "Location Tracking Toggle",
+          "selector": "button[role=\"switch\"]",
+          "visible": true,
+          "action": "Toggle DPDP location consent"
+        },
+        {
+          "num": 2,
+          "label": "Commit Consent Policy",
+          "selector": "button:has-text(\"Commit Consent Policy\")",
+          "visible": true,
+          "action": "PUT /privacy/consent"
+        },
+        {
+          "num": 3,
+          "label": "Sanitized CSV Export",
+          "selector": "button:has-text(\"Sanitized CSV\")",
+          "visible": true,
+          "action": "GET /history/{id}/export?anonymize=true"
+        },
+        {
+          "num": 4,
+          "label": "Right-to-be-Forgotten Purge",
+          "selector": "button:has-text(\"Purge Footprint\")",
+          "visible": true,
+          "action": "DELETE /privacy/my-data"
+        }
+      ]
+    },
+    {
+      "id": "predict_coldstart",
+      "file": "predict_coldstart.webp",
+      "title": "Prediction Studio (Out-of-Coverage Cold-Start Fallback)",
+      "route": "/predict",
+      "viewport": "1440x900@2x",
+      "size_bytes": 69104,
+      "size_kb": 67.5,
+      "callouts": [
+        {
+          "num": 1,
+          "label": "Coverage Fallback Indicator",
+          "selector": "text=COLD START",
+          "visible": false,
+          "action": "v3.0 out-of-coverage fallback indicator"
+        },
+        {
+          "num": 2,
+          "label": "Ranked Fallback Destinations",
+          "selector": "text=Ranked Destinations",
+          "visible": true,
+          "action": "Top-5 popularity fallback venues"
+        }
+      ]
+    },
+    {
+      "id": "predict_tky",
+      "file": "predict_tky.webp",
+      "title": "Prediction Studio (TKY_1 \u2014 Tokyo Ensemble)",
+      "route": "/predict",
+      "viewport": "1440x900@2x",
+      "size_bytes": 67662,
+      "size_kb": 66.1,
+      "callouts": [
+        {
+          "num": 1,
+          "label": "City Header Indicator",
+          "selector": "text=TOKYO",
+          "visible": true,
+          "action": "Dynamic city & coordinate anchor"
+        },
+        {
+          "num": 2,
+          "label": "TKY-3D HUD Tag",
+          "selector": "text=TKY-3D",
+          "visible": true,
+          "action": "Map camera telemetry anchored on Tokyo"
+        },
+        {
+          "num": 3,
+          "label": "Top-5 Tokyo Venues",
+          "selector": "text=Ranked Destinations",
+          "visible": true,
+          "action": "Live ensemble predictions in Tokyo"
+        }
+      ]
+    },
+    {
+      "id": "predict_mobile",
+      "file": "predict_mobile.webp",
+      "title": "Prediction Studio (Mobile 375px)",
+      "route": "/predict",
+      "viewport": "375x812@2x",
+      "size_bytes": 57282,
+      "size_kb": 55.9,
+      "callouts": []
+    },
+    {
+      "id": "map_mobile",
+      "file": "map_mobile.webp",
+      "title": "History Map (Mobile 375px)",
+      "route": "/map",
+      "viewport": "375x812@2x",
+      "size_bytes": 67254,
+      "size_kb": 65.7,
+      "callouts": []
+    }
+  ],
+  "total_kb": 800.7
+}
