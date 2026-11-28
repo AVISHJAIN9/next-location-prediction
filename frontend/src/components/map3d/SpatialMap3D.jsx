@@ -311,20 +311,35 @@ export const SpatialMap3D = forwardRef(
         stopOrbit();
         if (overlayRef.current) {
           try {
-            if (mapRef.current) {
-              mapRef.current.removeControl(overlayRef.current);
+            const overlay = overlayRef.current;
+            const canvas = overlay.getCanvas && overlay.getCanvas();
+            if (canvas) {
+              const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+              gl?.getExtension('WEBGL_lose_context')?.loseContext();
             }
-            if (typeof overlayRef.current.finalize === 'function') {
-              overlayRef.current.finalize();
+            if (mapRef.current) {
+              mapRef.current.removeControl(overlay);
+            }
+            if (typeof overlay.finalize === 'function') {
+              overlay.finalize();
             }
           } catch (e) {}
           overlayRef.current = null;
         }
         if (mapRef.current) {
           try {
-            mapRef.current.remove();
+            const map = mapRef.current;
+            const canvas = map.getCanvas && map.getCanvas();
+            if (canvas) {
+              const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+              gl?.getExtension('WEBGL_lose_context')?.loseContext();
+            }
+            map.remove();
           } catch (e) {}
           mapRef.current = null;
+        }
+        if (containerRef.current) {
+          containerRef.current.innerHTML = '';
         }
       };
     }, [hasWebGL]);

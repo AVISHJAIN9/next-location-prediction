@@ -39,6 +39,18 @@ export const PredictionMap = ({
     [anchorLat, anchorLon]
   );
 
+  // Auto-focus camera on origin when city/user origin anchor changes
+  useEffect(() => {
+    if (!map3dRef.current || !currentCoords) return;
+    map3dRef.current.flyTo({
+      lon: anchorLon,
+      lat: anchorLat,
+      zoom: 12.6,
+      pitch: 52,
+      duration: 900,
+    });
+  }, [anchorLat, anchorLon, currentCoords]);
+
   // Auto-focus camera on target when selectedPlaceId changes
   useEffect(() => {
     if (!selectedPlaceId || !map3dRef.current) return;

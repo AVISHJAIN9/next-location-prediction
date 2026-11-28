@@ -195,7 +195,8 @@ def run_browser_audit(num_loops=20):
         page.goto(f"{BASE_URL}/login", wait_until="domcontentloaded")
 
         # Fill login form for demo user
-        page.fill('input[type="email"]', "aarav@demo.local")
+        user_email = os.environ.get("AUDIT_USER_EMAIL", "nyc_10@foursquare.local")
+        page.fill('input[type="email"]', user_email)
         page.fill('input[type="password"]', "password123")
         page.click('button[type="submit"]')
 

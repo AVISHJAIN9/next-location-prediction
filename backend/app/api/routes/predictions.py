@@ -253,17 +253,20 @@ def predict_next_location(
             else ("NYC" if user and user.name.startswith("NYC") else getattr(user, "city", "NYC"))
         )
 
-        f_res.context_features["user_id"] = user_key
-        f_res.context_features["city"] = detected_city
-        f_res.context_features["timestamp"] = (
-            f_res.context_features.get("current_timestamp") or request.timestamp
+        pred_ctx = dict(f_res.context_features)
+        pred_ctx["user_id"] = user_key
+        pred_ctx["city"] = detected_city
+        pred_ctx["category"] = f_res.context_features.get("current_category", "Unknown")
+        pred_ctx["recent_history"] = getattr(f_res, "recent_history", [])
+        pred_ctx["timestamp"] = (
+            getattr(f_res, "current_timestamp", None) or request.timestamp
         )
 
         # Only compute 34,800-tree SHAP attribution when explicitly requested (keeps latency < 20ms)
         explain_flag = bool(request.include_features)
         try:
             preds = model.predict(
-                f_res.context_features,
+                pred_ctx,
                 f_res.candidate_features,
                 places_map,
                 top_k=request.top_k,
@@ -271,7 +274,7 @@ def predict_next_location(
             )
         except TypeError:
             preds = model.predict(
-                f_res.context_features,
+                pred_ctx,
                 f_res.candidate_features,
                 places_map,
                 top_k=request.top_k,

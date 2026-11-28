@@ -62,6 +62,8 @@ class FeatureBuilderResult:
     current_place: Optional[Any] = None
     full_feature_count: int = 37
     weather_source: str = "offline_default"
+    recent_history: List[Dict[str, Any]] = field(default_factory=list)
+    current_timestamp: Optional[datetime] = None
 
     def get_feature_vector(self, place_id: str) -> Dict[str, Any]:
         """Returns the full 37-feature dictionary for a specific candidate place."""
@@ -312,7 +314,6 @@ class FeatureBuilder:
             "current_lat": round(c_lat, 6),
             "current_lon": round(c_lon, 6),
             "current_category": c_category,
-            "category": c_category,
             "current_h3_cell": c_h3,
             # C. Recent History (7)
             "prev_place_1": prev_place_1,
@@ -334,19 +335,19 @@ class FeatureBuilder:
             "is_raining": is_raining,
             "poi_density_500m": poi_density,
             "nearest_transit_dist": transit_dist,
-            # Sequence & metadata
-            "recent_history": [
-                {
-                    "place_id": c.place_id,
-                    "lat": c.lat,
-                    "lon": c.lon,
-                    "timestamp": c.timestamp,
-                    "category": places_map.get(c.place_id).category if places_map.get(c.place_id) else "Unknown",
-                }
-                for c in reversed(recent_checkins[1:])
-            ],
-            "current_timestamp": recent_checkins[0].timestamp if recent_checkins else ref_time,
         }
+
+        recent_history_seq = [
+            {
+                "place_id": c.place_id,
+                "lat": c.lat,
+                "lon": c.lon,
+                "timestamp": c.timestamp,
+                "category": places_map.get(c.place_id).category if places_map.get(c.place_id) else "Unknown",
+            }
+            for c in reversed(recent_checkins[1:])
+        ]
+        current_ts = recent_checkins[0].timestamp if recent_checkins else ref_time
 
         # 3. Load Transition and Place Store entries for Candidate Places
         # E. Transitions (5) & F. Place Popularity (2)
@@ -454,4 +455,6 @@ class FeatureBuilder:
             current_place=current_place,
             full_feature_count=37,
             weather_source=weather_source,
+            recent_history=recent_history_seq,
+            current_timestamp=current_ts,
         )

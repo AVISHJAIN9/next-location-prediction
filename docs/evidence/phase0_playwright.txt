@@ -1,0 +1,4 @@
+[Playwright /predict nyc_10@foursquare.local] OK: header=NEW YORK (NYC), HUD=NYC-3D, SHAP & Airport (NYC) (4 nodes), errors=0
+[Playwright /map nyc_10@foursquare.local] OK: centered on NEW YORK (NYC) (NYC-3D), errors=0
+[Playwright /predict tky_1@foursquare.local] OK: header=TOKYO (TKY), HUD=TKY-3D, SHAP & Train Station (TKY) (7 nodes), errors=0
+[Playwright /map tky_1@foursquare.local] OK: centered on TOKYO (TKY) (TKY-3D), errors=0

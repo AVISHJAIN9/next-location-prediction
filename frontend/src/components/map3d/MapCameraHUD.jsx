@@ -44,7 +44,13 @@ export const MapCameraHUD = ({
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl glass-hud border border-white/[0.08] dark:border-white/[0.08] shadow-xl text-[10px] font-mono tabular-data text-stone-400 dark:text-stone-400 select-none backdrop-blur-xl">
           <div className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-semibold text-stone-200 dark:text-stone-200">BLR-3D</span>
+            <span className="font-semibold text-stone-200 dark:text-stone-200">
+              {displayLng < -50 && displayLng > -90 && displayLat > 35 && displayLat < 45
+                ? 'NYC-3D'
+                : displayLng > 130 && displayLng < 145 && displayLat > 30 && displayLat < 40
+                ? 'TKY-3D'
+                : 'GEO-3D'}
+            </span>
           </div>
           <span className="text-stone-600 dark:text-stone-600">|</span>
           <span>

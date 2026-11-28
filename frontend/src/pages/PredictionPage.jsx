@@ -23,6 +23,10 @@ import {
   Swords,
 } from 'lucide-react';
 
+// Module-level in-memory cache keyed by user_id for fast warm route transitions (<50ms)
+const _cachedPredictionByUser = new Map();
+const _cachedRealCoordsByUser = new Map();
+
 export const PredictionPage = () => {
   const { user } = useAuth();
   const { addToast } = useToast();
@@ -30,8 +34,13 @@ export const PredictionPage = () => {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [predictionResult, setPredictionResult] = useState(null);
-  const [selectedPrediction, setSelectedPrediction] = useState(null);
+  const [predictionResult, setPredictionResult] = useState(() =>
+    user?.id ? _cachedPredictionByUser.get(user.id) || null : null
+  );
+  const [selectedPrediction, setSelectedPrediction] = useState(() => {
+    const cached = user?.id ? _cachedPredictionByUser.get(user.id) : null;
+    return cached?.predictions?.[0] || null;
+  });
   const [hoveredPlaceId, setHoveredPlaceId] = useState(null);
 
   // Prediction control parameters
@@ -45,7 +54,11 @@ export const PredictionPage = () => {
   });
 
   // Coordinates management: real history vs simulated teleport
-  const [realCoords, setRealCoords] = useState([40.7128, -74.006]);
+  const [realCoords, setRealCoords] = useState(() =>
+    user?.id && _cachedRealCoordsByUser.has(user.id)
+      ? _cachedRealCoordsByUser.get(user.id)
+      : null
+  );
   const [simulatedCoords, setSimulatedCoords] = useState(null);
   const [teleportActive, setTeleportActive] = useState(false);
 
@@ -74,9 +87,11 @@ export const PredictionPage = () => {
         const checkins = res.checkins || res.check_ins || [];
         if (mounted && checkins.length > 0) {
           const coords = [checkins[0].lat, checkins[0].lon];
+          _cachedRealCoordsByUser.set(user.id, coords);
           setRealCoords(coords);
         } else if (mounted) {
           const defaultCoords = user?.name?.startsWith('TKY') ? [35.6762, 139.6503] : [40.7128, -74.006];
+          _cachedRealCoordsByUser.set(user.id, defaultCoords);
           setRealCoords(defaultCoords);
         }
       } catch (err) {
@@ -167,6 +182,7 @@ export const PredictionPage = () => {
           };
 
           const result = await api.predictNext(payload, { signal: controller.signal });
+          _cachedPredictionByUser.set(user.id, result);
           setPredictionResult(result);
 
           if (result.predictions && result.predictions.length > 0) {
@@ -286,7 +302,7 @@ export const PredictionPage = () => {
             <PredictionMap
               predictions={predictionResult?.predictions || []}
               heatmapCells={params.includeHeatmap ? predictionResult?.heatmap_cells || [] : []}
-              currentCoords={activeOrigin}
+              currentCoords={activeOrigin || (user?.name?.startsWith('TKY') ? [35.6762, 139.6503] : [40.7128, -74.006])}
               selectedPlaceId={selectedPrediction?.place_id}
               hoveredPlaceId={hoveredPlaceId}
               onSelectPrediction={handleSelectPrediction}

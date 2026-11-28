@@ -1,0 +1,11 @@
+Keys: ['place_to_idx', 'user_to_idx', 'features', 'seq_len', 'n_places', 'ensemble', 'markov_user_blend_weight']
+n_places: 600 len place_to_idx: 600 len user_to_idx: 2682
+seq_len: 10 ensemble: {'names': ['XGBoost', 'GRU', 'Markov+User'], 'weights': [0.2, 0.2, 0.6000000000000001]} markov_user_blend_weight: 0.4
+features: ['place', 'lat', 'lon', 'cat', 'hour', 'hour_sin', 'hour_cos', 'dow', 'is_weekend', 'month', 'time_bucket', 'prev_place_1', 'prev_place_2', 'prev_place_3', 'time_since_last', 'dist_from_prev', 'speed_est', 'visits_last_24h', 'user_total_visits', 'user_unique_places', 'user_top_place', 'user_top_place_share']
+Artifact gru_model.pt: 803629 bytes, sha256=a0dd02023086dbb1e5d9a721187d9684e1bf7d7ac32dd1480c178b0c344e1fe1
+Artifact markov_user_tables.npz: 1069122 bytes, sha256=e63acc83a9a83b0b2a2dbe77466ed1d5c9281da1cdd7f5489a1dbae12faf4f5f
+Artifact place_index.json: 65739 bytes, sha256=00b4e8e2a2acc2937d6a7077d8866d2181a292c685e487b6d7b895662951b1aa
+Artifact places_meta.csv: 45463 bytes, sha256=818229fbd127e1a58de97dc097f90ca21bc1bc30143568b905eef12452a8b3e2
+Artifact results_plot.png: 56986 bytes, sha256=d579822b0bd318d48659dc0ea355bf7a481036e8edc5e68f60992ba11e891a9a
+Artifact results_table.csv: 299 bytes, sha256=dc644d4e8cc65755ee312991875e33473ab9ed652286a6280b3866d44badaf22
+Artifact xgb_model.ubj: 75578199 bytes, sha256=e09d6ffb68f91d7ba4a2c4941efadaa07d681ab759060deeb61e80ebc486426c

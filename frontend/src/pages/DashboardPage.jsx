@@ -55,13 +55,17 @@ const TABS = [
   },
 ];
 
+// Module-level in-memory cache for fast warm route transitions (<50ms)
+let _cachedDashboardMetrics = null;
+let _cachedDashboardTelemetry = null;
+
 export const DashboardPage = () => {
   const { addToast } = useToast();
 
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !_cachedDashboardMetrics);
   const [error, setError] = useState(null);
-  const [metrics, setMetrics] = useState(null);
-  const [telemetry, setTelemetry] = useState(null);
+  const [metrics, setMetrics] = useState(() => _cachedDashboardMetrics);
+  const [telemetry, setTelemetry] = useState(() => _cachedDashboardTelemetry);
 
   // Active view tab: 'benchmarks' | 'telemetry' | 'ops' | 'drift'
   const [activeTab, setActiveTab] = useState('benchmarks');
@@ -122,6 +126,8 @@ export const DashboardPage = () => {
         api.getMetrics({ signal: controller.signal }),
         api.getTelemetry({ signal: controller.signal }),
       ]);
+      _cachedDashboardMetrics = m;
+      _cachedDashboardTelemetry = t;
       setMetrics(m);
       setTelemetry(t);
     } catch (err) {
@@ -135,7 +141,7 @@ export const DashboardPage = () => {
   }, [addToast]);
 
   useEffect(() => {
-    fetchDashboardData();
+    fetchDashboardData(Boolean(_cachedDashboardMetrics));
     return () => {
       if (activeControllerRef.current) {
         activeControllerRef.current.abort();
@@ -261,7 +267,7 @@ export const DashboardPage = () => {
 
       {/* Tab Content Panes */}
       <div className="space-y-6">
-        <AnimatePresence>
+        <AnimatePresence mode="wait">
           {activeTab === 'benchmarks' && (
             <motion.div
               key="tab-benchmarks"
