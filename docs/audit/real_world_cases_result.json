@@ -1,0 +1,56 @@
+{
+  "case_b_hard_reload": {
+    "/map": {
+      "status": "PASS",
+      "reload_ms": 143.2,
+      "url_after_reload": "http://localhost:5173/map"
+    },
+    "/predict": {
+      "status": "PASS",
+      "reload_ms": 119.4,
+      "url_after_reload": "http://localhost:5173/predict"
+    },
+    "/dashboard": {
+      "status": "PASS",
+      "reload_ms": 351.3,
+      "url_after_reload": "http://localhost:5173/dashboard"
+    },
+    "/insights": {
+      "status": "PASS",
+      "reload_ms": 239.0,
+      "url_after_reload": "http://localhost:5173/insights"
+    },
+    "/privacy": {
+      "status": "PASS",
+      "reload_ms": 168.0,
+      "url_after_reload": "http://localhost:5173/privacy"
+    }
+  },
+  "case_c_backend_resilience": {
+    "status": "PASS",
+    "page_interactive_under_interruption": true
+  },
+  "case_d_invalid_token": {
+    "status": "PASS",
+    "redirect_url": "http://localhost:5173/login"
+  },
+  "case_e_error_boundary": {
+    "status": "PASS",
+    "page_intact": true
+  },
+  "case_f_rapid_navigation": {
+    "status": "PASS",
+    "total_clicks": 10,
+    "total_duration_sec": 2.83,
+    "final_path": "/predict"
+  },
+  "case_g_tab_visibility": {
+    "status": "PASS",
+    "interactive_after_resume": true
+  },
+  "case_h_persona_switch": {
+    "status": "PASS",
+    "switch_1_user_b": true,
+    "switch_2_user_a": true
+  }
+}

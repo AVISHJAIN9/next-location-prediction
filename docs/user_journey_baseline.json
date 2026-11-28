@@ -1,0 +1,8 @@
+[
+  {
+    "cycle": 1,
+    "step": "GET /system/drift",
+    "status": 200,
+    "duration": 2998.7342080003145
+  }
+]

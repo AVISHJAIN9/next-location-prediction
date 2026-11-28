@@ -132,22 +132,36 @@ class FeatureBuilder:
         db: Session,
         user_id: int,
         reference_time: Optional[datetime] = None,
+        as_of: Optional[datetime] = None,
         current_lat: Optional[float] = None,
         current_lon: Optional[float] = None,
         candidate_places: Optional[List[Any]] = None,
     ) -> FeatureBuilderResult:
-        ref_time = reference_time or datetime.now(timezone.utc)
-        if ref_time.tzinfo is not None:
-            ref_time = ref_time.astimezone(timezone.utc).replace(tzinfo=None)
-
-        # 1. Fetch recent check-ins for the user (ordered DESC)
-        recent_checkins = (
-            db.query(CheckIn)
-            .filter(CheckIn.user_id == user_id, CheckIn.timestamp <= ref_time)
-            .order_by(CheckIn.timestamp.desc())
-            .limit(10)
-            .all()
-        )
+        if as_of is not None:
+            ref_time = as_of
+            if hasattr(ref_time, "tzinfo") and ref_time.tzinfo is not None:
+                ref_time = ref_time.astimezone(timezone.utc).replace(tzinfo=None)
+            # When evaluating historical accuracy as_of target checkin time,
+            # observed history is strictly prior to as_of
+            recent_checkins = (
+                db.query(CheckIn)
+                .filter(CheckIn.user_id == user_id, CheckIn.timestamp < ref_time)
+                .order_by(CheckIn.timestamp.desc())
+                .limit(10)
+                .all()
+            )
+        else:
+            ref_time = reference_time or datetime.now(timezone.utc)
+            if hasattr(ref_time, "tzinfo") and ref_time.tzinfo is not None:
+                ref_time = ref_time.astimezone(timezone.utc).replace(tzinfo=None)
+            # 1. Fetch recent check-ins for the user (ordered DESC)
+            recent_checkins = (
+                db.query(CheckIn)
+                .filter(CheckIn.user_id == user_id, CheckIn.timestamp <= ref_time)
+                .order_by(CheckIn.timestamp.desc())
+                .limit(10)
+                .all()
+            )
 
         is_cold_start = len(recent_checkins) == 0
 
@@ -179,11 +193,18 @@ class FeatureBuilder:
                 c_place_id = nearest_p.place_id if nearest_p else "plc_unknown"
                 c_category = nearest_p.category if nearest_p else "Unknown"
             else:
-                # Legacy coordinates for synthetic demo personas (users 1..5) - Default central Bengaluru (MG Road / Cubbon Park)
-                c_lat, c_lon = 12.9756, 77.6066
-                c_place_id = "plc_metro_mg_road"
-                current_place = places_map.get(c_place_id)
-                c_category = current_place.category if current_place else "Transit"
+                # Default to first candidate venue in database
+                if candidate_places:
+                    default_p = candidate_places[0]
+                    c_lat, c_lon = default_p.lat, default_p.lon
+                    c_place_id = default_p.place_id
+                    current_place = default_p
+                    c_category = default_p.category
+                else:
+                    c_lat, c_lon = 40.7580, -73.9855
+                    c_place_id = "plc_unknown"
+                    current_place = None
+                    c_category = "Unknown"
 
         c_h3 = latlng_to_h3(c_lat, c_lon, res=8)
 
@@ -291,6 +312,7 @@ class FeatureBuilder:
             "current_lat": round(c_lat, 6),
             "current_lon": round(c_lon, 6),
             "current_category": c_category,
+            "category": c_category,
             "current_h3_cell": c_h3,
             # C. Recent History (7)
             "prev_place_1": prev_place_1,
@@ -312,6 +334,18 @@ class FeatureBuilder:
             "is_raining": is_raining,
             "poi_density_500m": poi_density,
             "nearest_transit_dist": transit_dist,
+            # Sequence & metadata
+            "recent_history": [
+                {
+                    "place_id": c.place_id,
+                    "lat": c.lat,
+                    "lon": c.lon,
+                    "timestamp": c.timestamp,
+                    "category": places_map.get(c.place_id).category if places_map.get(c.place_id) else "Unknown",
+                }
+                for c in reversed(recent_checkins[1:])
+            ],
+            "current_timestamp": recent_checkins[0].timestamp if recent_checkins else ref_time,
         }
 
         # 3. Load Transition and Place Store entries for Candidate Places

@@ -1,0 +1,244 @@
+[
+  {
+    "method": "POST",
+    "endpoint": "/auth/login",
+    "p50_ms": 3.7,
+    "max_ms": 3.9,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "POST",
+    "endpoint": "/auth/demo-switch/1",
+    "p50_ms": 6.5,
+    "max_ms": 7.8,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/auth/me",
+    "p50_ms": 9.6,
+    "max_ms": 10.2,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/auth/demo-users",
+    "p50_ms": 9.0,
+    "max_ms": 11.7,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/privacy/consent",
+    "p50_ms": 7.4,
+    "max_ms": 9.7,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/history/1?limit=150",
+    "p50_ms": 12.6,
+    "max_ms": 14.8,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/history/1?category=Cafe&limit=150",
+    "p50_ms": 6.5,
+    "max_ms": 10.6,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/history/1/export?anonymize=false",
+    "p50_ms": 7.8,
+    "max_ms": 9.6,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/places/search?q=Coffee&limit=10",
+    "p50_ms": 4.9,
+    "max_ms": 5.3,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/places/categories",
+    "p50_ms": 5.5,
+    "max_ms": 6.5,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/places/nearby?lat=12.9716&lon=77.5946&k_ring=2&limit=25",
+    "p50_ms": 5.9,
+    "max_ms": 6.6,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "POST",
+    "endpoint": "/predict",
+    "p50_ms": 6.0,
+    "max_ms": 9.2,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/metrics",
+    "p50_ms": 7.6,
+    "max_ms": 10.0,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/system/telemetry",
+    "p50_ms": 4.1,
+    "max_ms": 9.4,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/system/drift",
+    "p50_ms": 2.1,
+    "max_ms": 3.6,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/metrics/error-analysis",
+    "p50_ms": 2.2,
+    "max_ms": 2.3,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/system/errors",
+    "p50_ms": 2.7,
+    "max_ms": 4.6,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/admin/models",
+    "p50_ms": 4.6,
+    "max_ms": 5.7,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  },
+  {
+    "method": "POST",
+    "endpoint": "/predict/batch",
+    "p50_ms": 2.4,
+    "max_ms": 12.1,
+    "flag": "OK",
+    "status_codes": [
+      202
+    ],
+    "errors": []
+  },
+  {
+    "method": "POST",
+    "endpoint": "/feedback",
+    "p50_ms": 6.5,
+    "max_ms": 25.5,
+    "flag": "OK",
+    "status_codes": [
+      201
+    ],
+    "errors": []
+  },
+  {
+    "method": "POST",
+    "endpoint": "/checkin",
+    "p50_ms": 9.3,
+    "max_ms": 26.2,
+    "flag": "OK",
+    "status_codes": [
+      201
+    ],
+    "errors": []
+  },
+  {
+    "method": "GET",
+    "endpoint": "/health",
+    "p50_ms": 5.5,
+    "max_ms": 10.6,
+    "flag": "OK",
+    "status_codes": [
+      200
+    ],
+    "errors": []
+  }
+]

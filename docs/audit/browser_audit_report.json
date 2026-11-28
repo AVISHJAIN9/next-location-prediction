@@ -1,0 +1,216 @@
+{
+  "timestamp": "2026-11-28T15:58:42Z",
+  "loops_completed": 1,
+  "initial_metrics": {
+    "heap_mb": 26.93,
+    "dom_nodes": 838,
+    "canvases": 2
+  },
+  "final_metrics": {
+    "heap_mb": 70.67,
+    "dom_nodes": 7983,
+    "canvases": 2
+  },
+  "open_websocket_count": 1,
+  "cold_route_latencies_ms": {
+    "/map": 15804.6,
+    "/predict": 13315.6,
+    "/dashboard": 3848.5,
+    "/insights": 515.5
+  },
+  "warm_route_averages_ms": {
+    "/map": 698.6
+  },
+  "warm_route_p95_ms": {
+    "/map": 698.6
+  },
+  "console_errors_count": 0,
+  "console_errors": [],
+  "console_warnings_count": 12,
+  "console_warnings": [
+    {
+      "loop": "c1_predict",
+      "page": "http://localhost:5173/map",
+      "text": "layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c1_predict",
+      "page": "http://localhost:5173/map",
+      "text": "layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c1_predict",
+      "page": "http://localhost:5173/map",
+      "text": "layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c1_predict",
+      "page": "http://localhost:5173/map",
+      "text": "layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c1_predict",
+      "page": "http://localhost:5173/map",
+      "text": "layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c1_predict",
+      "page": "http://localhost:5173/map",
+      "text": "layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c1_dashboard",
+      "page": "http://localhost:5173/dashboard",
+      "text": "layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c1_dashboard",
+      "page": "http://localhost:5173/dashboard",
+      "text": "layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c1_dashboard",
+      "page": "http://localhost:5173/dashboard",
+      "text": "layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c1_map_return",
+      "page": "http://localhost:5173/map",
+      "text": "layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c1_map_return",
+      "page": "http://localhost:5173/map",
+      "text": "layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c1_map_return",
+      "page": "http://localhost:5173/map",
+      "text": "layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    }
+  ],
+  "failed_requests_count": 0,
+  "failed_requests": [],
+  "duplicate_requests_count": 6,
+  "duplicate_requests_sample": {
+    "login": {
+      "http://localhost:8000/auth/demo-users": 3,
+      "http://localhost:8000/health": 2,
+      "http://localhost:8000/history/1?limit=1&offset=0": 2,
+      "http://localhost:8000/predict": 3
+    },
+    "c1_map": {
+      "http://localhost:8000/history/1?limit=150&offset=0": 2
+    },
+    "c1_predict": {
+      "http://localhost:8000/health": 2,
+      "http://localhost:8000/history/1?limit=1&offset=0": 2,
+      "http://localhost:8000/predict": 3
+    },
+    "c1_dashboard": {
+      "http://localhost:8000/metrics": 2,
+      "http://localhost:8000/system/telemetry": 2,
+      "http://localhost:8000/admin/models": 2,
+      "http://localhost:8000/admin/retrain-status": 2,
+      "http://localhost:8000/system/drift": 2,
+      "http://localhost:8000/metrics/error-analysis": 2,
+      "http://localhost:8000/system/errors?limit=30": 2
+    },
+    "c1_insights": {
+      "http://localhost:8000/history/1?limit=1000&offset=0": 2
+    },
+    "c1_map_return": {
+      "http://localhost:8000/history/1?limit=150&offset=0": 2
+    }
+  },
+  "long_tasks_over_100ms_count": 22,
+  "long_tasks_sample": [
+    {
+      "duration": 194,
+      "startTime": 3658,
+      "path": "/login"
+    },
+    {
+      "duration": 161,
+      "startTime": 9892,
+      "path": "/login"
+    },
+    {
+      "duration": 139,
+      "startTime": 11861,
+      "path": "/predict"
+    },
+    {
+      "duration": 265,
+      "startTime": 13194,
+      "path": "/predict"
+    },
+    {
+      "duration": 306,
+      "startTime": 13512,
+      "path": "/predict"
+    },
+    {
+      "duration": 183,
+      "startTime": 14705,
+      "path": "/predict"
+    },
+    {
+      "duration": 620,
+      "startTime": 15952,
+      "path": "/predict"
+    },
+    {
+      "duration": 1100,
+      "startTime": 16573,
+      "path": "/predict"
+    },
+    {
+      "duration": 172,
+      "startTime": 17674,
+      "path": "/predict"
+    },
+    {
+      "duration": 208,
+      "startTime": 22649,
+      "path": "/map"
+    },
+    {
+      "duration": 125,
+      "startTime": 23362,
+      "path": "/map"
+    },
+    {
+      "duration": 261,
+      "startTime": 23540,
+      "path": "/map"
+    },
+    {
+      "duration": 107,
+      "startTime": 25150,
+      "path": "/map"
+    },
+    {
+      "duration": 153,
+      "startTime": 38427,
+      "path": "/map"
+    },
+    {
+      "duration": 132,
+      "startTime": 42353,
+      "path": "/predict"
+    }
+  ],
+  "journey_stats": [
+    {
+      "cycle": 1,
+      "duration_ms": 48366.2,
+      "open_ws": 1,
+      "memory": {
+        "heap_mb": 58.42,
+        "dom_nodes": 7983,
+        "canvases": 2
+      }
+    }
+  ]
+}

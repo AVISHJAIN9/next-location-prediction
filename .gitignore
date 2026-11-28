@@ -1,54 +1,69 @@
-# Byte-compiled / optimized / DLL files
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
-
-# Virtual environments
+*.so
+.Python
+backend/.venv/
 .venv/
+env/
 venv/
 ENV/
-env/
-
-# Distribution / packaging
-dist/
 build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
 *.egg-info/
+.installed.cfg
+*.egg
 
-# Node & Frontend
-node_modules/
-.npm
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
+# Testing & Linting
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
 
-# Vite & build output
-web/dist/
-web/dist-ssr/
+# Databases & local storage
+*.db
+*.sqlite
+*.sqlite3
+next_location.db
+backend/next_location.db
+backend/backups/
+
+# Environment variables & secrets
+.env
+backend/.env
 *.local
 
-# Environment variables
-.env
-.env*.local
-*.env
-!.env.example
-!api/.env.example
-!web/.env.example
+# Node / Frontend
+node_modules/
+dist/
 
-# IDE & Editor files
-.vscode/
-.idea/
-*.swp
-*.swo
+# Large Model Artifacts (> 50 MB)
+ml_models/artifacts/**/*.ubj
+model_package/
+model_package.zip
+*.zip
+exports/
+.vite/
+
+# OS Specific
 .DS_Store
 Thumbs.db
 
-# Database & local docker data
-postgres_data/
+# Raw Datasets & Ingestion Staging
+data/raw/
+data/processed/
+data/
+archive/
 
-# Vercel
-.vercel/
-
-# Model bundle large binaries note:
-# Models should be downloaded or tracked with Git LFS if > 100MB
-# ONNX / json model files are allowed in api/models/<version>/
