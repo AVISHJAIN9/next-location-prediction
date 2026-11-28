@@ -1,0 +1,826 @@
+{
+  "source": "backend/.venv/bin/python scripts/build_analysis.py",
+  "measured_at": "2026-11-28T12:07:37Z",
+  "sample": "2 fully traced real test-split examples (1 NYC, 1 Tokyo)",
+  "seed": 42,
+  "examples": [
+    {
+      "city": "NYC",
+      "user": "NYC_1000",
+      "last_10_visits": [
+        {
+          "step": 1,
+          "place_id": "42911d00f964a520f5231fe3",
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station",
+          "timestamp_utc": "2012-07-18 21:01:13",
+          "lat": 40.75079,
+          "lon": -73.99358
+        },
+        {
+          "step": 2,
+          "place_id": "4a513b17f964a520d2b01fe3",
+          "name": "Train Station (NYC) #76",
+          "category": "Train Station",
+          "timestamp_utc": "2012-07-24 12:13:10",
+          "lat": 40.69902,
+          "lon": -73.81001
+        },
+        {
+          "step": 3,
+          "place_id": "42911d00f964a520f5231fe3",
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station",
+          "timestamp_utc": "2012-07-24 12:38:32",
+          "lat": 40.75079,
+          "lon": -73.99358
+        },
+        {
+          "step": 4,
+          "place_id": "42911d00f964a520f5231fe3",
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station",
+          "timestamp_utc": "2012-07-24 20:56:16",
+          "lat": 40.75079,
+          "lon": -73.99358
+        },
+        {
+          "step": 5,
+          "place_id": "3fd66200f964a520ddf01ee3",
+          "name": "Stadium (NYC) #4",
+          "category": "Stadium",
+          "timestamp_utc": "2012-07-28 18:49:34",
+          "lat": 40.82828,
+          "lon": -73.92655
+        },
+        {
+          "step": 6,
+          "place_id": "4a513b17f964a520d2b01fe3",
+          "name": "Train Station (NYC) #76",
+          "category": "Train Station",
+          "timestamp_utc": "2012-07-30 12:10:43",
+          "lat": 40.69902,
+          "lon": -73.81001
+        },
+        {
+          "step": 7,
+          "place_id": "42911d00f964a520f5231fe3",
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station",
+          "timestamp_utc": "2012-07-30 12:34:43",
+          "lat": 40.75079,
+          "lon": -73.99358
+        },
+        {
+          "step": 8,
+          "place_id": "4a513b17f964a520d2b01fe3",
+          "name": "Train Station (NYC) #76",
+          "category": "Train Station",
+          "timestamp_utc": "2012-07-30 21:41:24",
+          "lat": 40.69902,
+          "lon": -73.81001
+        },
+        {
+          "step": 9,
+          "place_id": "4a513b17f964a520d2b01fe3",
+          "name": "Train Station (NYC) #76",
+          "category": "Train Station",
+          "timestamp_utc": "2012-08-06 12:14:04",
+          "lat": 40.69902,
+          "lon": -73.81001
+        },
+        {
+          "step": 10,
+          "place_id": "42911d00f964a520f5231fe3",
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station",
+          "timestamp_utc": "2012-08-06 12:34:02",
+          "lat": 40.75079,
+          "lon": -73.99358
+        }
+      ],
+      "features_22": [
+        {
+          "index": 0,
+          "name": "place",
+          "value": 23.0,
+          "unit": "venue index (0..599)"
+        },
+        {
+          "index": 1,
+          "name": "lat",
+          "value": 40.7508,
+          "unit": "degrees latitude"
+        },
+        {
+          "index": 2,
+          "name": "lon",
+          "value": -73.9936,
+          "unit": "degrees longitude"
+        },
+        {
+          "index": 3,
+          "name": "cat",
+          "value": 70.0,
+          "unit": "category index (0..72)"
+        },
+        {
+          "index": 4,
+          "name": "hour",
+          "value": 8.0,
+          "unit": "local hour (0..23)"
+        },
+        {
+          "index": 5,
+          "name": "hour_sin",
+          "value": 0.866,
+          "unit": "dimensionless [-1, 1]"
+        },
+        {
+          "index": 6,
+          "name": "hour_cos",
+          "value": -0.5,
+          "unit": "dimensionless [-1, 1]"
+        },
+        {
+          "index": 7,
+          "name": "dow",
+          "value": 0.0,
+          "unit": "day of week (0=Mon..6=Sun)"
+        },
+        {
+          "index": 8,
+          "name": "is_weekend",
+          "value": 0.0,
+          "unit": "binary (0 or 1)"
+        },
+        {
+          "index": 9,
+          "name": "month",
+          "value": 8.0,
+          "unit": "month (1..12)"
+        },
+        {
+          "index": 10,
+          "name": "time_bucket",
+          "value": 1.0,
+          "unit": "bucket {0:Night,1:Morn,2:Aft,3:Eve}"
+        },
+        {
+          "index": 11,
+          "name": "prev_place_1",
+          "value": 76.0,
+          "unit": "venue index (-1 if pad)"
+        },
+        {
+          "index": 12,
+          "name": "prev_place_2",
+          "value": 23.0,
+          "unit": "venue index (-1 if pad)"
+        },
+        {
+          "index": 13,
+          "name": "prev_place_3",
+          "value": 76.0,
+          "unit": "venue index (-1 if pad)"
+        },
+        {
+          "index": 14,
+          "name": "time_since_last",
+          "value": 9292.6338,
+          "unit": "minutes"
+        },
+        {
+          "index": 15,
+          "name": "dist_from_prev",
+          "value": 16.5051,
+          "unit": "kilometers"
+        },
+        {
+          "index": 16,
+          "name": "speed_est",
+          "value": 0.1066,
+          "unit": "km/h (capped at 160)"
+        },
+        {
+          "index": 17,
+          "name": "visits_last_24h",
+          "value": 1.0,
+          "unit": "count (incl. current)"
+        },
+        {
+          "index": 18,
+          "name": "user_total_visits",
+          "value": 132.0,
+          "unit": "train visits count"
+        },
+        {
+          "index": 19,
+          "name": "user_unique_places",
+          "value": 7.0,
+          "unit": "unique train venues"
+        },
+        {
+          "index": 20,
+          "name": "user_top_place",
+          "value": 23.0,
+          "unit": "venue index (0..599)"
+        },
+        {
+          "index": 21,
+          "name": "user_top_place_share",
+          "value": 0.4924,
+          "unit": "proportion [0, 1]"
+        }
+      ],
+      "model_outputs_top5": {
+        "XGBoost": [
+          {
+            "rank": 1,
+            "place_idx": 23,
+            "name": "Train Station (NYC) #23",
+            "prob": 0.6505
+          },
+          {
+            "rank": 2,
+            "place_idx": 76,
+            "name": "Train Station (NYC) #76",
+            "prob": 0.2266
+          },
+          {
+            "rank": 3,
+            "place_idx": 4,
+            "name": "Stadium (NYC) #4",
+            "prob": 0.0456
+          },
+          {
+            "rank": 4,
+            "place_idx": 55,
+            "name": "Plaza (NYC) #55",
+            "prob": 0.0081
+          },
+          {
+            "rank": 5,
+            "place_idx": 19,
+            "name": "Train Station (NYC) #19",
+            "prob": 0.0042
+          }
+        ],
+        "GRU": [
+          {
+            "rank": 1,
+            "place_idx": 23,
+            "name": "Train Station (NYC) #23",
+            "prob": 0.547
+          },
+          {
+            "rank": 2,
+            "place_idx": 76,
+            "name": "Train Station (NYC) #76",
+            "prob": 0.3862
+          },
+          {
+            "rank": 3,
+            "place_idx": 68,
+            "name": "Medical Center (NYC) #68",
+            "prob": 0.0144
+          },
+          {
+            "rank": 4,
+            "place_idx": 4,
+            "name": "Stadium (NYC) #4",
+            "prob": 0.0114
+          },
+          {
+            "rank": 5,
+            "place_idx": 41,
+            "name": "Bus Station (NYC) #41",
+            "prob": 0.0077
+          }
+        ],
+        "Markov+User": [
+          {
+            "rank": 1,
+            "place_idx": 23,
+            "name": "Train Station (NYC) #23",
+            "prob": 0.4246
+          },
+          {
+            "rank": 2,
+            "place_idx": 76,
+            "name": "Train Station (NYC) #76",
+            "prob": 0.2914
+          },
+          {
+            "rank": 3,
+            "place_idx": 4,
+            "name": "Stadium (NYC) #4",
+            "prob": 0.0271
+          },
+          {
+            "rank": 4,
+            "place_idx": 482,
+            "name": "Road (NYC) #482",
+            "prob": 0.0151
+          },
+          {
+            "rank": 5,
+            "place_idx": 80,
+            "name": "Train Station (NYC) #80",
+            "prob": 0.0107
+          }
+        ],
+        "Ensemble": [
+          {
+            "rank": 1,
+            "place_idx": 23,
+            "name": "Train Station (NYC) #23",
+            "prob": 0.4942
+          },
+          {
+            "rank": 2,
+            "place_idx": 76,
+            "name": "Train Station (NYC) #76",
+            "prob": 0.2974
+          },
+          {
+            "rank": 3,
+            "place_idx": 4,
+            "name": "Stadium (NYC) #4",
+            "prob": 0.0277
+          },
+          {
+            "rank": 4,
+            "place_idx": 482,
+            "name": "Road (NYC) #482",
+            "prob": 0.0093
+          },
+          {
+            "rank": 5,
+            "place_idx": 80,
+            "name": "Train Station (NYC) #80",
+            "prob": 0.0071
+          }
+        ]
+      },
+      "top1_xgboost_contributions": [
+        {
+          "feature": "user_top_place",
+          "value": 23.0,
+          "contribution_logodds": 4.6762
+        },
+        {
+          "feature": "lat",
+          "value": 40.7508,
+          "contribution_logodds": 0.6911
+        },
+        {
+          "feature": "user_top_place_share",
+          "value": 0.4924,
+          "contribution_logodds": 0.4279
+        },
+        {
+          "feature": "place",
+          "value": 23.0,
+          "contribution_logodds": 0.2623
+        },
+        {
+          "feature": "cat",
+          "value": 70.0,
+          "contribution_logodds": 0.2215
+        },
+        {
+          "feature": "prev_place_1",
+          "value": 76.0,
+          "contribution_logodds": 0.1436
+        },
+        {
+          "feature": "lon",
+          "value": -73.9936,
+          "contribution_logodds": 0.1267
+        },
+        {
+          "feature": "speed_est",
+          "value": 0.1066,
+          "contribution_logodds": -0.1065
+        }
+      ],
+      "actual_next_visit": {
+        "place_idx": 76,
+        "name": "Train Station (NYC) #76",
+        "category": "Train Station",
+        "timestamp_utc": "2012-08-09 12:13:43",
+        "ensemble_rank": 2
+      }
+    },
+    {
+      "city": "TKY",
+      "user": "TKY_1",
+      "last_10_visits": [
+        {
+          "step": 1,
+          "place_id": "4b5ef219f964a520569f29e3",
+          "name": "Train Station (TKY) #342",
+          "category": "Train Station",
+          "timestamp_utc": "2012-12-14 10:24:12",
+          "lat": 35.72777,
+          "lon": 139.77096
+        },
+        {
+          "step": 2,
+          "place_id": "4b62b1dbf964a5204f4f2ae3",
+          "name": "Toy / Game Store (TKY) #350",
+          "category": "Toy / Game Store",
+          "timestamp_utc": "2012-12-14 10:33:47",
+          "lat": 35.69889,
+          "lon": 139.77102
+        },
+        {
+          "step": 3,
+          "place_id": "4b6a4f2df964a520b0d12be3",
+          "name": "Convention Center (TKY) #366",
+          "category": "Convention Center",
+          "timestamp_utc": "2012-12-28 09:29:29",
+          "lat": 35.62987,
+          "lon": 139.79427
+        },
+        {
+          "step": 4,
+          "place_id": "4b6a4f2df964a520b0d12be3",
+          "name": "Convention Center (TKY) #366",
+          "category": "Convention Center",
+          "timestamp_utc": "2012-12-28 20:56:48",
+          "lat": 35.62987,
+          "lon": 139.79427
+        },
+        {
+          "step": 5,
+          "place_id": "4b6a4f2df964a520b0d12be3",
+          "name": "Convention Center (TKY) #366",
+          "category": "Convention Center",
+          "timestamp_utc": "2012-12-30 03:01:16",
+          "lat": 35.62987,
+          "lon": 139.79427
+        },
+        {
+          "step": 6,
+          "place_id": "4b6a4f2df964a520b0d12be3",
+          "name": "Convention Center (TKY) #366",
+          "category": "Convention Center",
+          "timestamp_utc": "2012-12-30 06:39:35",
+          "lat": 35.62987,
+          "lon": 139.79427
+        },
+        {
+          "step": 7,
+          "place_id": "4b6a4f2df964a520b0d12be3",
+          "name": "Convention Center (TKY) #366",
+          "category": "Convention Center",
+          "timestamp_utc": "2012-12-30 20:44:48",
+          "lat": 35.62987,
+          "lon": 139.79427
+        },
+        {
+          "step": 8,
+          "place_id": "4b4162b1f964a52016c625e3",
+          "name": "Train Station (TKY) #223",
+          "category": "Train Station",
+          "timestamp_utc": "2012-12-31 14:36:09",
+          "lat": 35.64592,
+          "lon": 139.82692
+        },
+        {
+          "step": 9,
+          "place_id": "4b595505f964a520528528e3",
+          "name": "Train Station (TKY) #314",
+          "category": "Train Station",
+          "timestamp_utc": "2013-01-02 02:59:17",
+          "lat": 35.702,
+          "lon": 139.75431
+        },
+        {
+          "step": 10,
+          "place_id": "4b443147f964a5208bf225e3",
+          "name": "Train Station (TKY) #227",
+          "category": "Train Station",
+          "timestamp_utc": "2013-01-02 14:04:30",
+          "lat": 35.69597,
+          "lon": 139.75807
+        }
+      ],
+      "features_22": [
+        {
+          "index": 0,
+          "name": "place",
+          "value": 227.0,
+          "unit": "venue index (0..599)"
+        },
+        {
+          "index": 1,
+          "name": "lat",
+          "value": 35.696,
+          "unit": "degrees latitude"
+        },
+        {
+          "index": 2,
+          "name": "lon",
+          "value": 139.7581,
+          "unit": "degrees longitude"
+        },
+        {
+          "index": 3,
+          "name": "cat",
+          "value": 70.0,
+          "unit": "category index (0..72)"
+        },
+        {
+          "index": 4,
+          "name": "hour",
+          "value": 23.0,
+          "unit": "local hour (0..23)"
+        },
+        {
+          "index": 5,
+          "name": "hour_sin",
+          "value": -0.2588,
+          "unit": "dimensionless [-1, 1]"
+        },
+        {
+          "index": 6,
+          "name": "hour_cos",
+          "value": 0.9659,
+          "unit": "dimensionless [-1, 1]"
+        },
+        {
+          "index": 7,
+          "name": "dow",
+          "value": 2.0,
+          "unit": "day of week (0=Mon..6=Sun)"
+        },
+        {
+          "index": 8,
+          "name": "is_weekend",
+          "value": 0.0,
+          "unit": "binary (0 or 1)"
+        },
+        {
+          "index": 9,
+          "name": "month",
+          "value": 1.0,
+          "unit": "month (1..12)"
+        },
+        {
+          "index": 10,
+          "name": "time_bucket",
+          "value": 0.0,
+          "unit": "bucket {0:Night,1:Morn,2:Aft,3:Eve}"
+        },
+        {
+          "index": 11,
+          "name": "prev_place_1",
+          "value": 314.0,
+          "unit": "venue index (-1 if pad)"
+        },
+        {
+          "index": 12,
+          "name": "prev_place_2",
+          "value": 223.0,
+          "unit": "venue index (-1 if pad)"
+        },
+        {
+          "index": 13,
+          "name": "prev_place_3",
+          "value": 366.0,
+          "unit": "venue index (-1 if pad)"
+        },
+        {
+          "index": 14,
+          "name": "time_since_last",
+          "value": 1205.2167,
+          "unit": "minutes"
+        },
+        {
+          "index": 15,
+          "name": "dist_from_prev",
+          "value": 0.7519,
+          "unit": "kilometers"
+        },
+        {
+          "index": 16,
+          "name": "speed_est",
+          "value": 0.0374,
+          "unit": "km/h (capped at 160)"
+        },
+        {
+          "index": 17,
+          "name": "visits_last_24h",
+          "value": 2.0,
+          "unit": "count (incl. current)"
+        },
+        {
+          "index": 18,
+          "name": "user_total_visits",
+          "value": 56.0,
+          "unit": "train visits count"
+        },
+        {
+          "index": 19,
+          "name": "user_unique_places",
+          "value": 18.0,
+          "unit": "unique train venues"
+        },
+        {
+          "index": 20,
+          "name": "user_top_place",
+          "value": 159.0,
+          "unit": "venue index (0..599)"
+        },
+        {
+          "index": 21,
+          "name": "user_top_place_share",
+          "value": 0.2321,
+          "unit": "proportion [0, 1]"
+        }
+      ],
+      "model_outputs_top5": {
+        "XGBoost": [
+          {
+            "rank": 1,
+            "place_idx": 159,
+            "name": "Train Station (TKY) #159",
+            "prob": 0.3007
+          },
+          {
+            "rank": 2,
+            "place_idx": 125,
+            "name": "Train Station (TKY) #125",
+            "prob": 0.0535
+          },
+          {
+            "rank": 3,
+            "place_idx": 126,
+            "name": "Train Station (TKY) #126",
+            "prob": 0.0303
+          },
+          {
+            "rank": 4,
+            "place_idx": 202,
+            "name": "Train Station (TKY) #202",
+            "prob": 0.0295
+          },
+          {
+            "rank": 5,
+            "place_idx": 227,
+            "name": "Train Station (TKY) #227",
+            "prob": 0.023
+          }
+        ],
+        "GRU": [
+          {
+            "rank": 1,
+            "place_idx": 177,
+            "name": "Train Station (TKY) #177",
+            "prob": 0.1212
+          },
+          {
+            "rank": 2,
+            "place_idx": 386,
+            "name": "Stadium (TKY) #386",
+            "prob": 0.0897
+          },
+          {
+            "rank": 3,
+            "place_idx": 159,
+            "name": "Train Station (TKY) #159",
+            "prob": 0.0747
+          },
+          {
+            "rank": 4,
+            "place_idx": 125,
+            "name": "Train Station (TKY) #125",
+            "prob": 0.0487
+          },
+          {
+            "rank": 5,
+            "place_idx": 227,
+            "name": "Train Station (TKY) #227",
+            "prob": 0.038
+          }
+        ],
+        "Markov+User": [
+          {
+            "rank": 1,
+            "place_idx": 159,
+            "name": "Train Station (TKY) #159",
+            "prob": 0.1593
+          },
+          {
+            "rank": 2,
+            "place_idx": 157,
+            "name": "Train Station (TKY) #157",
+            "prob": 0.0876
+          },
+          {
+            "rank": 3,
+            "place_idx": 273,
+            "name": "Electronics Store (TKY) #273",
+            "prob": 0.069
+          },
+          {
+            "rank": 4,
+            "place_idx": 227,
+            "name": "Train Station (TKY) #227",
+            "prob": 0.0667
+          },
+          {
+            "rank": 5,
+            "place_idx": 126,
+            "name": "Train Station (TKY) #126",
+            "prob": 0.0467
+          }
+        ],
+        "Ensemble": [
+          {
+            "rank": 1,
+            "place_idx": 159,
+            "name": "Train Station (TKY) #159",
+            "prob": 0.1707
+          },
+          {
+            "rank": 2,
+            "place_idx": 157,
+            "name": "Train Station (TKY) #157",
+            "prob": 0.0586
+          },
+          {
+            "rank": 3,
+            "place_idx": 227,
+            "name": "Train Station (TKY) #227",
+            "prob": 0.0522
+          },
+          {
+            "rank": 4,
+            "place_idx": 273,
+            "name": "Electronics Store (TKY) #273",
+            "prob": 0.0487
+          },
+          {
+            "rank": 5,
+            "place_idx": 125,
+            "name": "Train Station (TKY) #125",
+            "prob": 0.0377
+          }
+        ]
+      },
+      "top1_xgboost_contributions": [
+        {
+          "feature": "user_top_place",
+          "value": 159.0,
+          "contribution_logodds": 0.9075
+        },
+        {
+          "feature": "lon",
+          "value": 139.7581,
+          "contribution_logodds": 0.3334
+        },
+        {
+          "feature": "user_top_place_share",
+          "value": 0.2321,
+          "contribution_logodds": -0.1405
+        },
+        {
+          "feature": "lat",
+          "value": 35.696,
+          "contribution_logodds": 0.1376
+        },
+        {
+          "feature": "user_total_visits",
+          "value": 56.0,
+          "contribution_logodds": -0.0524
+        },
+        {
+          "feature": "place",
+          "value": 227.0,
+          "contribution_logodds": 0.0483
+        },
+        {
+          "feature": "prev_place_3",
+          "value": 366.0,
+          "contribution_logodds": -0.0305
+        },
+        {
+          "feature": "dow",
+          "value": 2.0,
+          "contribution_logodds": -0.0301
+        }
+      ],
+      "actual_next_visit": {
+        "place_idx": 159,
+        "name": "Train Station (TKY) #159",
+        "category": "Train Station",
+        "timestamp_utc": "2013-01-13 00:24:19",
+        "ensemble_rank": 1
+      }
+    }
+  ]
+}

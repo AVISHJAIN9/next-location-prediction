@@ -62,8 +62,8 @@ exports/
 Thumbs.db
 
 # Raw Datasets & Ingestion Staging
-data/raw/
-data/processed/
-data/
+/data/raw/
+/data/processed/
+/data/
 archive/
 

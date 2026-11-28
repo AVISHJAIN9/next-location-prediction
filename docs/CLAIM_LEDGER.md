@@ -60,3 +60,30 @@ Evaluated across all **24,444** chronological test instances via `backend/.venv/
 | Frontend Vitest suite | 5 passed, 0 failed | measured by us | `cd frontend && npx vitest run` (`docs/evidence/vitest.txt`) |
 | Frontend Vite production build | Initial entry JS `92.68 kB` (gzip `27.47 kB`) | measured by us | `cd frontend && npm run build` (`docs/evidence/frontend_build.txt`) |
 | Chrome E2E verification (NYC_10 + TKY_1) | 0 console errors, 0 page errors, city centering & SHAP verified | measured by us | Playwright check (`docs/evidence/phase0_playwright.txt`) |
+
+---
+
+## 5. Phase 1 Empirical Analyses (A1–A12)
+
+Computed via `backend/.venv/bin/python scripts/build_analysis.py` (seed 42, streamed batches of 1,000, full 24,444 test rows & full 23,004 val rows; `docs/evidence/build_analysis.txt`).
+
+| Claim | Value | Badge | Source |
+| :--- | :--- | :--- | :--- |
+| NYC curated dataset | 35,577 check-ins, 651 users, 300 places (min 10, median 25.0, mean 54.65, p90 112.0, max 1,550 check-ins/user) | measured by us | `report/src/data/a01_dataset_profile.json` |
+| Tokyo curated dataset | 196,219 check-ins, 2,031 users, 300 places (min 10, median 62.0, mean 96.61, p90 214.0, max 1,216 check-ins/user) | measured by us | `report/src/data/a01_dataset_profile.json` |
+| Dataset date range (UTC) | 2012-04-03 to 2013-02-16 | measured by us | `report/src/data/a01_dataset_profile.json` |
+| Distinct categories in curated set | 70 categories (73 canonical alphabetical slots in `features_v3.py`) | measured by us | `report/src/data/a01_dataset_profile.json` |
+| Weekend check-in share (local time) | NYC: 23.15% weekend (76.85% weekday); Tokyo: 29.60% weekend (70.40% weekday) | measured by us | `report/src/data/a02_temporal_patterns.json` |
+| Test targets seen in user train+seed history | 82.81% (20,242 / 24,444); brand-new vs train = 17.19% (4,202 / 24,444) | measured by us | `report/src/data/a03_revisit_analysis.json` |
+| Immediate self-repeat rate (`next == current`) | 24.33% (5,948 / 24,444) | measured by us | `report/src/data/a03_revisit_analysis.json` |
+| Oracle history-only ceiling (Acc@K bound) | 82.81% (any history-only predictor cannot exceed revisit share) | measured by us | `report/src/data/a03_revisit_analysis.json` |
+| Ensemble error analysis by city | NYC: 47.67% Acc@1 / 78.30% Acc@5 (3,866 rows); TKY: 34.47% Acc@1 / 67.59% Acc@5 (20,578 rows) | measured by us | `report/src/data/a05_error_analysis.json` |
+| Ensemble error analysis by novelty | Same as current: 73.86% Acc@1 / 98.74% Acc@5; Revisit: 31.05% / 74.42%; Brand-new: 0.51% / 5.56% | measured by us | `report/src/data/a05_error_analysis.json` |
+| Ensemble calibration (10-bin ECE) | ECE = 0.0562 (mean top-1 confidence 0.3100 vs accuracy 0.3656) | measured by us | `report/src/data/a06_calibration.json` |
+| Top XGBoost feature by gain | `user_top_place` (gain 21.043), followed by `lon` (14.389) and `lat` (13.679) | measured by us | `report/src/data/a07_feature_importance_markov.json` |
+| Validation-split weight grid (23,004 rows) | Delivered `[0.2, 0.2, 0.6]` achieves 0.6990 Val Acc@5 (best grid point `[0.2, 0.3, 0.5]` = 0.6991) | measured by us | `report/src/data/a08_weight_sensitivity.json` |
+| Warm inference latency (100 calls, no SHAP) | p50 = 16.60 ms, p95 = 17.17 ms (Feature build 1.61 ms, XGB 14.47 ms, GRU 0.49 ms, Markov 0.01 ms) | measured by us | `report/src/data/a09_latency_breakdown.json` |
+| On-demand SHAP attribution latency | p50 = 209.37 ms, p95 = 233.85 ms (`pred_contribs=True`, total with SHAP p50 = 225.96 ms, p95 = 253.06 ms) | measured by us | `report/src/data/a09_latency_breakdown.json` |
+| Cold model load time & peak RSS | Cold load = 417.29 ms; peak analysis RSS = 990.3 MB | measured by us | `report/src/data/a09_latency_breakdown.json` |
+| XGBoost / GRU exact parameter sizes | XGBoost = 34,800 trees (58 rounds x 600 classes, 22 features); GRU = 200,040 parameters | measured by us | `report/src/data/a12_model_facts.json` |
+

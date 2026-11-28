@@ -1,0 +1,82 @@
+{
+  "source": "backend/.venv/bin/python scripts/build_analysis.py",
+  "measured_at": "2026-11-28T12:07:37Z",
+  "sample": "full test split (24,444 rows)",
+  "seed": 42,
+  "ece": 0.0562,
+  "mean_top1_confidence": 0.31,
+  "mean_top1_accuracy": 0.3656,
+  "bins": [
+    {
+      "bin_range": "0-10%",
+      "count": 941,
+      "avg_confidence": 0.0856,
+      "empirical_accuracy": 0.0797,
+      "gap": -0.0059
+    },
+    {
+      "bin_range": "10-20%",
+      "count": 7123,
+      "avg_confidence": 0.153,
+      "empirical_accuracy": 0.1678,
+      "gap": 0.0148
+    },
+    {
+      "bin_range": "20-30%",
+      "count": 6382,
+      "avg_confidence": 0.2473,
+      "empirical_accuracy": 0.2913,
+      "gap": 0.044
+    },
+    {
+      "bin_range": "30-40%",
+      "count": 4092,
+      "avg_confidence": 0.3449,
+      "empirical_accuracy": 0.4416,
+      "gap": 0.0967
+    },
+    {
+      "bin_range": "40-50%",
+      "count": 2528,
+      "avg_confidence": 0.4451,
+      "empirical_accuracy": 0.5657,
+      "gap": 0.1205
+    },
+    {
+      "bin_range": "50-60%",
+      "count": 1262,
+      "avg_confidence": 0.5431,
+      "empirical_accuracy": 0.6537,
+      "gap": 0.1106
+    },
+    {
+      "bin_range": "60-70%",
+      "count": 834,
+      "avg_confidence": 0.6471,
+      "empirical_accuracy": 0.7494,
+      "gap": 0.1023
+    },
+    {
+      "bin_range": "70-80%",
+      "count": 559,
+      "avg_confidence": 0.7438,
+      "empirical_accuracy": 0.839,
+      "gap": 0.0952
+    },
+    {
+      "bin_range": "80-90%",
+      "count": 366,
+      "avg_confidence": 0.8442,
+      "empirical_accuracy": 0.8525,
+      "gap": 0.0083
+    },
+    {
+      "bin_range": "90-100%",
+      "count": 357,
+      "avg_confidence": 0.9558,
+      "empirical_accuracy": 0.9524,
+      "gap": -0.0034
+    }
+  ],
+  "honest_reading": "Expected Calibration Error (ECE) is 0.0562 across 24,444 test cases. Average top-1 confidence (31.00%) tracks average top-1 accuracy (36.56%), showing mild under-confidence in mid bins due to linear convex averaging of XGBoost, GRU, and smoothed Markov priors."
+}

@@ -1,0 +1,633 @@
+{
+  "source": "backend/.venv/bin/python scripts/build_analysis.py",
+  "measured_at": "2026-11-28T12:07:37Z",
+  "sample": "10 real test split cases (seed-ordered selection)",
+  "seed": 42,
+  "cases": [
+    {
+      "user": "NYC_1000",
+      "city": "NYC",
+      "last_5_places": [
+        {
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station"
+        },
+        {
+          "name": "Train Station (NYC) #76",
+          "category": "Train Station"
+        },
+        {
+          "name": "Train Station (NYC) #76",
+          "category": "Train Station"
+        },
+        {
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station"
+        },
+        {
+          "name": "Train Station (NYC) #76",
+          "category": "Train Station"
+        }
+      ],
+      "true_next_place": "Train Station (NYC) #23",
+      "true_rank": 1,
+      "ensemble_top_5": [
+        {
+          "place_idx": 23,
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station",
+          "prob": 0.4614
+        },
+        {
+          "place_idx": 76,
+          "name": "Train Station (NYC) #76",
+          "category": "Train Station",
+          "prob": 0.3945
+        },
+        {
+          "place_idx": 4,
+          "name": "Stadium (NYC) #4",
+          "category": "Stadium",
+          "prob": 0.0201
+        },
+        {
+          "place_idx": 570,
+          "name": "Campground (NYC) #570",
+          "category": "Campground",
+          "prob": 0.0123
+        },
+        {
+          "place_idx": 68,
+          "name": "Medical Center (NYC) #68",
+          "category": "Medical Center",
+          "prob": 0.0078
+        }
+      ],
+      "novelty": "Revisit (other train place)",
+      "reading": "The ensemble ranked Train Station (NYC) #23 at #1 with 46.1% probability. This reflects a revisit (other train place) pattern following recent visits to Train Station (NYC) #76."
+    },
+    {
+      "user": "NYC_1003",
+      "city": "NYC",
+      "last_5_places": [
+        {
+          "name": "City (NYC) #105",
+          "category": "City"
+        },
+        {
+          "name": "City (NYC) #105",
+          "category": "City"
+        },
+        {
+          "name": "City (NYC) #105",
+          "category": "City"
+        },
+        {
+          "name": "City (NYC) #105",
+          "category": "City"
+        },
+        {
+          "name": "City (NYC) #105",
+          "category": "City"
+        }
+      ],
+      "true_next_place": "City (NYC) #105",
+      "true_rank": 1,
+      "ensemble_top_5": [
+        {
+          "place_idx": 105,
+          "name": "City (NYC) #105",
+          "category": "City",
+          "prob": 0.7661
+        },
+        {
+          "place_idx": 507,
+          "name": "Neighborhood (NYC) #507",
+          "category": "Neighborhood",
+          "prob": 0.0147
+        },
+        {
+          "place_idx": 74,
+          "name": "Road (NYC) #74",
+          "category": "Road",
+          "prob": 0.0113
+        },
+        {
+          "place_idx": 94,
+          "name": "Subway (NYC) #94",
+          "category": "Subway",
+          "prob": 0.0111
+        },
+        {
+          "place_idx": 23,
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station",
+          "prob": 0.0105
+        }
+      ],
+      "novelty": "Same as current place",
+      "reading": "The ensemble ranked City (NYC) #105 at #1 with 76.6% probability. This reflects a same as current place pattern following recent visits to City (NYC) #105."
+    },
+    {
+      "user": "NYC_1005",
+      "city": "NYC",
+      "last_5_places": [
+        {
+          "name": "Department Store (NYC) #12",
+          "category": "Department Store"
+        },
+        {
+          "name": "Airport (NYC) #31",
+          "category": "Airport"
+        },
+        {
+          "name": "Airport (NYC) #31",
+          "category": "Airport"
+        },
+        {
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station"
+        },
+        {
+          "name": "Airport (NYC) #31",
+          "category": "Airport"
+        }
+      ],
+      "true_next_place": "Train Station (NYC) #23",
+      "true_rank": 1,
+      "ensemble_top_5": [
+        {
+          "place_idx": 23,
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station",
+          "prob": 0.3434
+        },
+        {
+          "place_idx": 31,
+          "name": "Airport (NYC) #31",
+          "category": "Airport",
+          "prob": 0.2683
+        },
+        {
+          "place_idx": 12,
+          "name": "Department Store (NYC) #12",
+          "category": "Department Store",
+          "prob": 0.0458
+        },
+        {
+          "place_idx": 104,
+          "name": "Airport (NYC) #104",
+          "category": "Airport",
+          "prob": 0.0362
+        },
+        {
+          "place_idx": 51,
+          "name": "Department Store (NYC) #51",
+          "category": "Department Store",
+          "prob": 0.0361
+        }
+      ],
+      "novelty": "Revisit (other train place)",
+      "reading": "The ensemble ranked Train Station (NYC) #23 at #1 with 34.3% probability. This reflects a revisit (other train place) pattern following recent visits to Airport (NYC) #31."
+    },
+    {
+      "user": "NYC_1006",
+      "city": "NYC",
+      "last_5_places": [
+        {
+          "name": "Neighborhood (NYC) #539",
+          "category": "Neighborhood"
+        },
+        {
+          "name": "Neighborhood (NYC) #539",
+          "category": "Neighborhood"
+        },
+        {
+          "name": "Neighborhood (NYC) #539",
+          "category": "Neighborhood"
+        },
+        {
+          "name": "Neighborhood (NYC) #539",
+          "category": "Neighborhood"
+        },
+        {
+          "name": "Neighborhood (NYC) #539",
+          "category": "Neighborhood"
+        }
+      ],
+      "true_next_place": "Neighborhood (NYC) #539",
+      "true_rank": 1,
+      "ensemble_top_5": [
+        {
+          "place_idx": 539,
+          "name": "Neighborhood (NYC) #539",
+          "category": "Neighborhood",
+          "prob": 0.9508
+        },
+        {
+          "place_idx": 44,
+          "name": "Plaza (NYC) #44",
+          "category": "Plaza",
+          "prob": 0.0102
+        },
+        {
+          "place_idx": 70,
+          "name": "Bridge (NYC) #70",
+          "category": "Bridge",
+          "prob": 0.0071
+        },
+        {
+          "place_idx": 505,
+          "name": "Neighborhood (NYC) #505",
+          "category": "Neighborhood",
+          "prob": 0.0035
+        },
+        {
+          "place_idx": 498,
+          "name": "Neighborhood (NYC) #498",
+          "category": "Neighborhood",
+          "prob": 0.0035
+        }
+      ],
+      "novelty": "Same as current place",
+      "reading": "The ensemble ranked Neighborhood (NYC) #539 at #1 with 95.1% probability. This reflects a same as current place pattern following recent visits to Neighborhood (NYC) #539."
+    },
+    {
+      "user": "NYC_1000",
+      "city": "NYC",
+      "last_5_places": [
+        {
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station"
+        },
+        {
+          "name": "Train Station (NYC) #76",
+          "category": "Train Station"
+        },
+        {
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station"
+        },
+        {
+          "name": "Train Station (NYC) #76",
+          "category": "Train Station"
+        },
+        {
+          "name": "Train Station (NYC) #76",
+          "category": "Train Station"
+        }
+      ],
+      "true_next_place": "Stadium (NYC) #4",
+      "true_rank": 3,
+      "ensemble_top_5": [
+        {
+          "place_idx": 76,
+          "name": "Train Station (NYC) #76",
+          "category": "Train Station",
+          "prob": 0.436
+        },
+        {
+          "place_idx": 23,
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station",
+          "prob": 0.4304
+        },
+        {
+          "place_idx": 4,
+          "name": "Stadium (NYC) #4",
+          "category": "Stadium",
+          "prob": 0.0166
+        },
+        {
+          "place_idx": 570,
+          "name": "Campground (NYC) #570",
+          "category": "Campground",
+          "prob": 0.0123
+        },
+        {
+          "place_idx": 106,
+          "name": "Subway (NYC) #106",
+          "category": "Subway",
+          "prob": 0.0074
+        }
+      ],
+      "novelty": "Revisit (other train place)",
+      "reading": "The true destination (Stadium (NYC) #4) appeared at rank #3 rather than #1 because top-ranked Train Station (NYC) #76 had stronger marginal frequency. Top-5 ranking successfully retains plausible alternatives in ambiguous contexts."
+    },
+    {
+      "user": "NYC_1008",
+      "city": "NYC",
+      "last_5_places": [
+        {
+          "name": "Mall (NYC) #35",
+          "category": "Mall"
+        },
+        {
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station"
+        },
+        {
+          "name": "Mall (NYC) #35",
+          "category": "Mall"
+        },
+        {
+          "name": "Plaza (NYC) #44",
+          "category": "Plaza"
+        },
+        {
+          "name": "Train Station (NYC) #76",
+          "category": "Train Station"
+        }
+      ],
+      "true_next_place": "Train Station (NYC) #76",
+      "true_rank": 4,
+      "ensemble_top_5": [
+        {
+          "place_idx": 23,
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station",
+          "prob": 0.1548
+        },
+        {
+          "place_idx": 35,
+          "name": "Mall (NYC) #35",
+          "category": "Mall",
+          "prob": 0.137
+        },
+        {
+          "place_idx": 8,
+          "name": "Movie Theater (NYC) #8",
+          "category": "Movie Theater",
+          "prob": 0.1041
+        },
+        {
+          "place_idx": 76,
+          "name": "Train Station (NYC) #76",
+          "category": "Train Station",
+          "prob": 0.0973
+        },
+        {
+          "place_idx": 68,
+          "name": "Medical Center (NYC) #68",
+          "category": "Medical Center",
+          "prob": 0.0862
+        }
+      ],
+      "novelty": "Same as current place",
+      "reading": "The true destination (Train Station (NYC) #76) appeared at rank #4 rather than #1 because top-ranked Train Station (NYC) #23 had stronger marginal frequency. Top-5 ranking successfully retains plausible alternatives in ambiguous contexts."
+    },
+    {
+      "user": "NYC_101",
+      "city": "NYC",
+      "last_5_places": [
+        {
+          "name": "Airport (NYC) #27",
+          "category": "Airport"
+        },
+        {
+          "name": "Bridge (NYC) #59",
+          "category": "Bridge"
+        },
+        {
+          "name": "Airport (NYC) #27",
+          "category": "Airport"
+        },
+        {
+          "name": "Airport (NYC) #27",
+          "category": "Airport"
+        },
+        {
+          "name": "Neighborhood (NYC) #459",
+          "category": "Neighborhood"
+        }
+      ],
+      "true_next_place": "Bridge (NYC) #59",
+      "true_rank": 3,
+      "ensemble_top_5": [
+        {
+          "place_idx": 27,
+          "name": "Airport (NYC) #27",
+          "category": "Airport",
+          "prob": 0.2739
+        },
+        {
+          "place_idx": 459,
+          "name": "Neighborhood (NYC) #459",
+          "category": "Neighborhood",
+          "prob": 0.1605
+        },
+        {
+          "place_idx": 59,
+          "name": "Bridge (NYC) #59",
+          "category": "Bridge",
+          "prob": 0.129
+        },
+        {
+          "place_idx": 41,
+          "name": "Bus Station (NYC) #41",
+          "category": "Bus Station",
+          "prob": 0.0732
+        },
+        {
+          "place_idx": 108,
+          "name": "Subway (NYC) #108",
+          "category": "Subway",
+          "prob": 0.0508
+        }
+      ],
+      "novelty": "Revisit (other train place)",
+      "reading": "The true destination (Bridge (NYC) #59) appeared at rank #3 rather than #1 because top-ranked Airport (NYC) #27 had stronger marginal frequency. Top-5 ranking successfully retains plausible alternatives in ambiguous contexts."
+    },
+    {
+      "user": "NYC_10",
+      "city": "NYC",
+      "last_5_places": [
+        {
+          "name": "Plaza (NYC) #49",
+          "category": "Plaza"
+        },
+        {
+          "name": "Park (NYC) #3",
+          "category": "Park"
+        },
+        {
+          "name": "Movie Theater (NYC) #37",
+          "category": "Movie Theater"
+        },
+        {
+          "name": "Park (NYC) #3",
+          "category": "Park"
+        },
+        {
+          "name": "Burger Joint (NYC) #10",
+          "category": "Burger Joint"
+        }
+      ],
+      "true_next_place": "Bookstore (NYC) #90",
+      "true_rank": 93,
+      "ensemble_top_5": [
+        {
+          "place_idx": 37,
+          "name": "Movie Theater (NYC) #37",
+          "category": "Movie Theater",
+          "prob": 0.1149
+        },
+        {
+          "place_idx": 3,
+          "name": "Park (NYC) #3",
+          "category": "Park",
+          "prob": 0.1036
+        },
+        {
+          "place_idx": 61,
+          "name": "Train Station (NYC) #61",
+          "category": "Train Station",
+          "prob": 0.0917
+        },
+        {
+          "place_idx": 9,
+          "name": "Park (NYC) #9",
+          "category": "Park",
+          "prob": 0.0673
+        },
+        {
+          "place_idx": 69,
+          "name": "Movie Theater (NYC) #69",
+          "category": "Movie Theater",
+          "prob": 0.0623
+        }
+      ],
+      "novelty": "Brand-new place",
+      "reading": "The ensemble missed the true destination (ranked #93) while predicting Movie Theater (NYC) #37 (11.5%). Unseen exploration away from train history limits Markov-User recall here."
+    },
+    {
+      "user": "NYC_1001",
+      "city": "NYC",
+      "last_5_places": [
+        {
+          "name": "Movie Theater (NYC) #28",
+          "category": "Movie Theater"
+        },
+        {
+          "name": "Airport (NYC) #104",
+          "category": "Airport"
+        },
+        {
+          "name": "Airport (NYC) #31",
+          "category": "Airport"
+        },
+        {
+          "name": "Bus Station (NYC) #41",
+          "category": "Bus Station"
+        },
+        {
+          "name": "Airport (NYC) #27",
+          "category": "Airport"
+        }
+      ],
+      "true_next_place": "Movie Theater (NYC) #37",
+      "true_rank": 6,
+      "ensemble_top_5": [
+        {
+          "place_idx": 27,
+          "name": "Airport (NYC) #27",
+          "category": "Airport",
+          "prob": 0.1066
+        },
+        {
+          "place_idx": 104,
+          "name": "Airport (NYC) #104",
+          "category": "Airport",
+          "prob": 0.0873
+        },
+        {
+          "place_idx": 29,
+          "name": "Food & Drink Shop (NYC) #29",
+          "category": "Food & Drink Shop",
+          "prob": 0.06
+        },
+        {
+          "place_idx": 30,
+          "name": "Food & Drink Shop (NYC) #30",
+          "category": "Food & Drink Shop",
+          "prob": 0.0552
+        },
+        {
+          "place_idx": 494,
+          "name": "Food & Drink Shop (NYC) #494",
+          "category": "Food & Drink Shop",
+          "prob": 0.0462
+        }
+      ],
+      "novelty": "Revisit (other train place)",
+      "reading": "The ensemble missed the true destination (ranked #6) while predicting Airport (NYC) #27 (10.7%). Low prior transition strength between the preceding venue and true target caused top-5 omission."
+    },
+    {
+      "user": "NYC_1005",
+      "city": "NYC",
+      "last_5_places": [
+        {
+          "name": "Airport (NYC) #31",
+          "category": "Airport"
+        },
+        {
+          "name": "Airport (NYC) #31",
+          "category": "Airport"
+        },
+        {
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station"
+        },
+        {
+          "name": "Airport (NYC) #31",
+          "category": "Airport"
+        },
+        {
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station"
+        }
+      ],
+      "true_next_place": "Stadium (NYC) #4",
+      "true_rank": 10,
+      "ensemble_top_5": [
+        {
+          "place_idx": 23,
+          "name": "Train Station (NYC) #23",
+          "category": "Train Station",
+          "prob": 0.4085
+        },
+        {
+          "place_idx": 31,
+          "name": "Airport (NYC) #31",
+          "category": "Airport",
+          "prob": 0.1185
+        },
+        {
+          "place_idx": 104,
+          "name": "Airport (NYC) #104",
+          "category": "Airport",
+          "prob": 0.0544
+        },
+        {
+          "place_idx": 12,
+          "name": "Department Store (NYC) #12",
+          "category": "Department Store",
+          "prob": 0.0393
+        },
+        {
+          "place_idx": 51,
+          "name": "Department Store (NYC) #51",
+          "category": "Department Store",
+          "prob": 0.0382
+        }
+      ],
+      "novelty": "Brand-new place",
+      "reading": "The ensemble missed the true destination (ranked #10) while predicting Train Station (NYC) #23 (40.8%). Unseen exploration away from train history limits Markov-User recall here."
+    }
+  ],
+  "counts": {
+    "rank_1": 4,
+    "rank_3_to_5": 3,
+    "miss": 3
+  }
+}

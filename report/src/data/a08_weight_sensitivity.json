@@ -1,0 +1,622 @@
+{
+  "source": "backend/.venv/bin/python scripts/build_analysis.py",
+  "measured_at": "2026-11-28T12:07:37Z",
+  "sample": "full validation split (23,004 rows)",
+  "seed": 42,
+  "label": "analysis only; delivered weights 0.2/0.2/0.6 are used as delivered; this grid does not claim they are optimal",
+  "val_instances": 23004,
+  "grid": [
+    {
+      "w_xgb": 0.0,
+      "w_gru": 0.0,
+      "w_mu": 1.0,
+      "acc_1": 0.3277,
+      "acc_5": 0.6887,
+      "acc_10": 0.7887,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.0,
+      "w_gru": 0.1,
+      "w_mu": 0.9,
+      "acc_1": 0.3403,
+      "acc_5": 0.6927,
+      "acc_10": 0.791,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.0,
+      "w_gru": 0.2,
+      "w_mu": 0.8,
+      "acc_1": 0.348,
+      "acc_5": 0.6938,
+      "acc_10": 0.7923,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.0,
+      "w_gru": 0.3,
+      "w_mu": 0.7,
+      "acc_1": 0.3501,
+      "acc_5": 0.6943,
+      "acc_10": 0.7916,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.0,
+      "w_gru": 0.4,
+      "w_mu": 0.6,
+      "acc_1": 0.3519,
+      "acc_5": 0.6945,
+      "acc_10": 0.7899,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.0,
+      "w_gru": 0.5,
+      "w_mu": 0.5,
+      "acc_1": 0.3514,
+      "acc_5": 0.6925,
+      "acc_10": 0.7873,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.0,
+      "w_gru": 0.6,
+      "w_mu": 0.4,
+      "acc_1": 0.3504,
+      "acc_5": 0.6886,
+      "acc_10": 0.7848,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.0,
+      "w_gru": 0.7,
+      "w_mu": 0.3,
+      "acc_1": 0.3475,
+      "acc_5": 0.6841,
+      "acc_10": 0.7805,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.0,
+      "w_gru": 0.8,
+      "w_mu": 0.2,
+      "acc_1": 0.3443,
+      "acc_5": 0.6756,
+      "acc_10": 0.7724,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.0,
+      "w_gru": 0.9,
+      "w_mu": 0.1,
+      "acc_1": 0.341,
+      "acc_5": 0.666,
+      "acc_10": 0.7599,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.0,
+      "w_gru": 1.0,
+      "w_mu": 0.0,
+      "acc_1": 0.3385,
+      "acc_5": 0.6528,
+      "acc_10": 0.7412,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.1,
+      "w_gru": 0.0,
+      "w_mu": 0.9,
+      "acc_1": 0.3468,
+      "acc_5": 0.6931,
+      "acc_10": 0.79,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.1,
+      "w_gru": 0.1,
+      "w_mu": 0.8,
+      "acc_1": 0.3545,
+      "acc_5": 0.6965,
+      "acc_10": 0.7929,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.1,
+      "w_gru": 0.2,
+      "w_mu": 0.7,
+      "acc_1": 0.3602,
+      "acc_5": 0.6987,
+      "acc_10": 0.7939,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.1,
+      "w_gru": 0.3,
+      "w_mu": 0.6,
+      "acc_1": 0.3614,
+      "acc_5": 0.6979,
+      "acc_10": 0.7928,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.1,
+      "w_gru": 0.4,
+      "w_mu": 0.5,
+      "acc_1": 0.3615,
+      "acc_5": 0.6964,
+      "acc_10": 0.7908,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.1,
+      "w_gru": 0.5,
+      "w_mu": 0.4,
+      "acc_1": 0.3598,
+      "acc_5": 0.6948,
+      "acc_10": 0.788,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.1,
+      "w_gru": 0.6,
+      "w_mu": 0.3,
+      "acc_1": 0.3563,
+      "acc_5": 0.6912,
+      "acc_10": 0.784,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.1,
+      "w_gru": 0.7,
+      "w_mu": 0.2,
+      "acc_1": 0.3536,
+      "acc_5": 0.6824,
+      "acc_10": 0.7781,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.1,
+      "w_gru": 0.8,
+      "w_mu": 0.1,
+      "acc_1": 0.3505,
+      "acc_5": 0.6742,
+      "acc_10": 0.768,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.1,
+      "w_gru": 0.9,
+      "w_mu": 0.0,
+      "acc_1": 0.3469,
+      "acc_5": 0.6641,
+      "acc_10": 0.753,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.2,
+      "w_gru": 0.0,
+      "w_mu": 0.8,
+      "acc_1": 0.3595,
+      "acc_5": 0.6954,
+      "acc_10": 0.7914,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.2,
+      "w_gru": 0.1,
+      "w_mu": 0.7,
+      "acc_1": 0.3635,
+      "acc_5": 0.6979,
+      "acc_10": 0.7932,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.2,
+      "w_gru": 0.2,
+      "w_mu": 0.6,
+      "acc_1": 0.3666,
+      "acc_5": 0.699,
+      "acc_10": 0.7931,
+      "is_delivered": true
+    },
+    {
+      "w_xgb": 0.2,
+      "w_gru": 0.3,
+      "w_mu": 0.5,
+      "acc_1": 0.3687,
+      "acc_5": 0.6991,
+      "acc_10": 0.7919,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.2,
+      "w_gru": 0.4,
+      "w_mu": 0.4,
+      "acc_1": 0.3682,
+      "acc_5": 0.6964,
+      "acc_10": 0.7904,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.2,
+      "w_gru": 0.5,
+      "w_mu": 0.3,
+      "acc_1": 0.3656,
+      "acc_5": 0.6931,
+      "acc_10": 0.7864,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.2,
+      "w_gru": 0.6,
+      "w_mu": 0.2,
+      "acc_1": 0.3611,
+      "acc_5": 0.687,
+      "acc_10": 0.7812,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.2,
+      "w_gru": 0.7,
+      "w_mu": 0.1,
+      "acc_1": 0.358,
+      "acc_5": 0.6793,
+      "acc_10": 0.7725,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.2,
+      "w_gru": 0.8,
+      "w_mu": 0.0,
+      "acc_1": 0.355,
+      "acc_5": 0.6694,
+      "acc_10": 0.759,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.3,
+      "w_gru": 0.0,
+      "w_mu": 0.7,
+      "acc_1": 0.3643,
+      "acc_5": 0.6958,
+      "acc_10": 0.791,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.3,
+      "w_gru": 0.1,
+      "w_mu": 0.6,
+      "acc_1": 0.368,
+      "acc_5": 0.6979,
+      "acc_10": 0.7917,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.3,
+      "w_gru": 0.2,
+      "w_mu": 0.5,
+      "acc_1": 0.3695,
+      "acc_5": 0.6987,
+      "acc_10": 0.7914,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.3,
+      "w_gru": 0.3,
+      "w_mu": 0.4,
+      "acc_1": 0.371,
+      "acc_5": 0.6974,
+      "acc_10": 0.7904,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.3,
+      "w_gru": 0.4,
+      "w_mu": 0.3,
+      "acc_1": 0.3715,
+      "acc_5": 0.6948,
+      "acc_10": 0.7879,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.3,
+      "w_gru": 0.5,
+      "w_mu": 0.2,
+      "acc_1": 0.3688,
+      "acc_5": 0.689,
+      "acc_10": 0.7825,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.3,
+      "w_gru": 0.6,
+      "w_mu": 0.1,
+      "acc_1": 0.3655,
+      "acc_5": 0.682,
+      "acc_10": 0.7751,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.3,
+      "w_gru": 0.7,
+      "w_mu": 0.0,
+      "acc_1": 0.3622,
+      "acc_5": 0.6733,
+      "acc_10": 0.7626,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.4,
+      "w_gru": 0.0,
+      "w_mu": 0.6,
+      "acc_1": 0.3675,
+      "acc_5": 0.6957,
+      "acc_10": 0.7893,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.4,
+      "w_gru": 0.1,
+      "w_mu": 0.5,
+      "acc_1": 0.3702,
+      "acc_5": 0.6964,
+      "acc_10": 0.7908,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.4,
+      "w_gru": 0.2,
+      "w_mu": 0.4,
+      "acc_1": 0.3718,
+      "acc_5": 0.6961,
+      "acc_10": 0.7898,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.4,
+      "w_gru": 0.3,
+      "w_mu": 0.3,
+      "acc_1": 0.3715,
+      "acc_5": 0.6943,
+      "acc_10": 0.7879,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.4,
+      "w_gru": 0.4,
+      "w_mu": 0.2,
+      "acc_1": 0.3716,
+      "acc_5": 0.6894,
+      "acc_10": 0.7829,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.4,
+      "w_gru": 0.5,
+      "w_mu": 0.1,
+      "acc_1": 0.3703,
+      "acc_5": 0.6828,
+      "acc_10": 0.7764,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.4,
+      "w_gru": 0.6,
+      "w_mu": 0.0,
+      "acc_1": 0.367,
+      "acc_5": 0.6738,
+      "acc_10": 0.7646,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.5,
+      "w_gru": 0.0,
+      "w_mu": 0.5,
+      "acc_1": 0.3665,
+      "acc_5": 0.693,
+      "acc_10": 0.7886,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.5,
+      "w_gru": 0.1,
+      "w_mu": 0.4,
+      "acc_1": 0.3701,
+      "acc_5": 0.6938,
+      "acc_10": 0.7888,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.5,
+      "w_gru": 0.2,
+      "w_mu": 0.3,
+      "acc_1": 0.3711,
+      "acc_5": 0.6934,
+      "acc_10": 0.7867,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.5,
+      "w_gru": 0.3,
+      "w_mu": 0.2,
+      "acc_1": 0.3718,
+      "acc_5": 0.6891,
+      "acc_10": 0.7825,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.5,
+      "w_gru": 0.4,
+      "w_mu": 0.1,
+      "acc_1": 0.3711,
+      "acc_5": 0.6825,
+      "acc_10": 0.7756,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.5,
+      "w_gru": 0.5,
+      "w_mu": 0.0,
+      "acc_1": 0.3703,
+      "acc_5": 0.6747,
+      "acc_10": 0.7653,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.6,
+      "w_gru": 0.0,
+      "w_mu": 0.4,
+      "acc_1": 0.3652,
+      "acc_5": 0.6894,
+      "acc_10": 0.7853,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.6,
+      "w_gru": 0.1,
+      "w_mu": 0.3,
+      "acc_1": 0.3682,
+      "acc_5": 0.6908,
+      "acc_10": 0.7845,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.6,
+      "w_gru": 0.2,
+      "w_mu": 0.2,
+      "acc_1": 0.3696,
+      "acc_5": 0.6877,
+      "acc_10": 0.781,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.6,
+      "w_gru": 0.3,
+      "w_mu": 0.1,
+      "acc_1": 0.3695,
+      "acc_5": 0.6826,
+      "acc_10": 0.774,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.6,
+      "w_gru": 0.4,
+      "w_mu": 0.0,
+      "acc_1": 0.3697,
+      "acc_5": 0.6743,
+      "acc_10": 0.7642,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.7,
+      "w_gru": 0.0,
+      "w_mu": 0.3,
+      "acc_1": 0.3639,
+      "acc_5": 0.6849,
+      "acc_10": 0.7803,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.7,
+      "w_gru": 0.1,
+      "w_mu": 0.2,
+      "acc_1": 0.3658,
+      "acc_5": 0.6839,
+      "acc_10": 0.7774,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.7,
+      "w_gru": 0.2,
+      "w_mu": 0.1,
+      "acc_1": 0.3667,
+      "acc_5": 0.6798,
+      "acc_10": 0.771,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.7,
+      "w_gru": 0.3,
+      "w_mu": 0.0,
+      "acc_1": 0.3679,
+      "acc_5": 0.6734,
+      "acc_10": 0.7613,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.8,
+      "w_gru": 0.0,
+      "w_mu": 0.2,
+      "acc_1": 0.3622,
+      "acc_5": 0.6761,
+      "acc_10": 0.7719,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.8,
+      "w_gru": 0.1,
+      "w_mu": 0.1,
+      "acc_1": 0.3634,
+      "acc_5": 0.6757,
+      "acc_10": 0.7667,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.8,
+      "w_gru": 0.2,
+      "w_mu": 0.0,
+      "acc_1": 0.3658,
+      "acc_5": 0.6693,
+      "acc_10": 0.7583,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.9,
+      "w_gru": 0.0,
+      "w_mu": 0.1,
+      "acc_1": 0.3597,
+      "acc_5": 0.6655,
+      "acc_10": 0.7596,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 0.9,
+      "w_gru": 0.1,
+      "w_mu": 0.0,
+      "acc_1": 0.3611,
+      "acc_5": 0.6624,
+      "acc_10": 0.751,
+      "is_delivered": false
+    },
+    {
+      "w_xgb": 1.0,
+      "w_gru": 0.0,
+      "w_mu": 0.0,
+      "acc_1": 0.3579,
+      "acc_5": 0.651,
+      "acc_10": 0.737,
+      "is_delivered": false
+    }
+  ],
+  "delivered_val": {
+    "w_xgb": 0.2,
+    "w_gru": 0.2,
+    "w_mu": 0.6,
+    "acc_1": 0.3666,
+    "acc_5": 0.699,
+    "acc_10": 0.7931,
+    "is_delivered": true
+  },
+  "best_acc5_val": {
+    "w_xgb": 0.2,
+    "w_gru": 0.3,
+    "w_mu": 0.5,
+    "acc_1": 0.3687,
+    "acc_5": 0.6991,
+    "acc_10": 0.7919,
+    "is_delivered": false
+  }
+}

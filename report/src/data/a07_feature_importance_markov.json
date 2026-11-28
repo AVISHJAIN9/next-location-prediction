@@ -1,0 +1,223 @@
+{
+  "source": "backend/.venv/bin/python scripts/build_analysis.py",
+  "measured_at": "2026-11-28T12:07:37Z",
+  "sample": "xgb_model.ubj gain + markov_user_tables.npz transition matrix",
+  "seed": 42,
+  "xgboost_top15_gain": [
+    {
+      "rank": 1,
+      "feature": "user_top_place",
+      "gain": 21.043,
+      "unit": "venue index (0..599)"
+    },
+    {
+      "rank": 2,
+      "feature": "lon",
+      "gain": 14.389,
+      "unit": "degrees longitude"
+    },
+    {
+      "rank": 3,
+      "feature": "lat",
+      "gain": 13.679,
+      "unit": "degrees latitude"
+    },
+    {
+      "rank": 4,
+      "feature": "user_total_visits",
+      "gain": 10.369,
+      "unit": "train visits count"
+    },
+    {
+      "rank": 5,
+      "feature": "user_top_place_share",
+      "gain": 8.84,
+      "unit": "proportion [0, 1]"
+    },
+    {
+      "rank": 6,
+      "feature": "user_unique_places",
+      "gain": 8.668,
+      "unit": "unique train venues"
+    },
+    {
+      "rank": 7,
+      "feature": "place",
+      "gain": 6.67,
+      "unit": "venue index (0..599)"
+    },
+    {
+      "rank": 8,
+      "feature": "cat",
+      "gain": 6.217,
+      "unit": "category index (0..72)"
+    },
+    {
+      "rank": 9,
+      "feature": "time_bucket",
+      "gain": 3.207,
+      "unit": "bucket {0:Night,1:Morn,2:Aft,3:Eve}"
+    },
+    {
+      "rank": 10,
+      "feature": "prev_place_1",
+      "gain": 2.928,
+      "unit": "venue index (-1 if pad)"
+    },
+    {
+      "rank": 11,
+      "feature": "prev_place_2",
+      "gain": 2.852,
+      "unit": "venue index (-1 if pad)"
+    },
+    {
+      "rank": 12,
+      "feature": "hour_sin",
+      "gain": 2.836,
+      "unit": "dimensionless [-1, 1]"
+    },
+    {
+      "rank": 13,
+      "feature": "dist_from_prev",
+      "gain": 2.77,
+      "unit": "kilometers"
+    },
+    {
+      "rank": 14,
+      "feature": "hour",
+      "gain": 2.525,
+      "unit": "local hour (0..23)"
+    },
+    {
+      "rank": 15,
+      "feature": "hour_cos",
+      "gain": 2.486,
+      "unit": "dimensionless [-1, 1]"
+    }
+  ],
+  "markov_popular_transitions": [
+    {
+      "origin": {
+        "place_idx": 159,
+        "name": "Train Station (TKY) #159",
+        "city": "TKY",
+        "category": "Train Station",
+        "train_visits": 9761
+      },
+      "top_5_transitions": [
+        {
+          "rank": 1,
+          "dest_idx": 159,
+          "name": "Train Station (TKY) #159",
+          "prob": 0.1603
+        },
+        {
+          "rank": 2,
+          "dest_idx": 273,
+          "name": "Electronics Store (TKY) #273",
+          "prob": 0.0794
+        },
+        {
+          "rank": 3,
+          "dest_idx": 125,
+          "name": "Train Station (TKY) #125",
+          "prob": 0.0441
+        },
+        {
+          "rank": 4,
+          "dest_idx": 126,
+          "name": "Train Station (TKY) #126",
+          "prob": 0.0355
+        },
+        {
+          "rank": 5,
+          "dest_idx": 157,
+          "name": "Train Station (TKY) #157",
+          "prob": 0.0306
+        }
+      ]
+    },
+    {
+      "origin": {
+        "place_idx": 125,
+        "name": "Train Station (TKY) #125",
+        "city": "TKY",
+        "category": "Train Station",
+        "train_visits": 9281
+      },
+      "top_5_transitions": [
+        {
+          "rank": 1,
+          "dest_idx": 125,
+          "name": "Train Station (TKY) #125",
+          "prob": 0.2129
+        },
+        {
+          "rank": 2,
+          "dest_idx": 133,
+          "name": "Train Station (TKY) #133",
+          "prob": 0.0489
+        },
+        {
+          "rank": 3,
+          "dest_idx": 177,
+          "name": "Train Station (TKY) #177",
+          "prob": 0.0484
+        },
+        {
+          "rank": 4,
+          "dest_idx": 159,
+          "name": "Train Station (TKY) #159",
+          "prob": 0.0447
+        },
+        {
+          "rank": 5,
+          "dest_idx": 126,
+          "name": "Train Station (TKY) #126",
+          "prob": 0.0236
+        }
+      ]
+    },
+    {
+      "origin": {
+        "place_idx": 133,
+        "name": "Train Station (TKY) #133",
+        "city": "TKY",
+        "category": "Train Station",
+        "train_visits": 4994
+      },
+      "top_5_transitions": [
+        {
+          "rank": 1,
+          "dest_idx": 133,
+          "name": "Train Station (TKY) #133",
+          "prob": 0.2159
+        },
+        {
+          "rank": 2,
+          "dest_idx": 125,
+          "name": "Train Station (TKY) #125",
+          "prob": 0.0806
+        },
+        {
+          "rank": 3,
+          "dest_idx": 177,
+          "name": "Train Station (TKY) #177",
+          "prob": 0.0471
+        },
+        {
+          "rank": 4,
+          "dest_idx": 450,
+          "name": "Mall (TKY) #450",
+          "prob": 0.0327
+        },
+        {
+          "rank": 5,
+          "dest_idx": 159,
+          "name": "Train Station (TKY) #159",
+          "prob": 0.0296
+        }
+      ]
+    }
+  ]
+}

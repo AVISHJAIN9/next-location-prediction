@@ -1,0 +1,214 @@
+{
+  "source": "backend/.venv/bin/python scripts/build_analysis.py",
+  "measured_at": "2026-11-28T12:07:37Z",
+  "sample": "full test split (24,444 rows)",
+  "seed": 42,
+  "cuts": {
+    "activity_quartile": {
+      "rows": [
+        {
+          "bucket": "Q1 (<=18 visits)",
+          "count": 1397,
+          "share_pct": 5.72,
+          "acc_1_pct": 21.47,
+          "acc_5_pct": 47.17
+        },
+        {
+          "bucket": "Q2 (19-42 visits)",
+          "count": 2868,
+          "share_pct": 11.73,
+          "acc_1_pct": 29.92,
+          "acc_5_pct": 57.6
+        },
+        {
+          "bucket": "Q3 (43-80 visits)",
+          "count": 5075,
+          "share_pct": 20.76,
+          "acc_1_pct": 37.4,
+          "acc_5_pct": 64.71
+        },
+        {
+          "bucket": "Q4 (>80 visits)",
+          "count": 15104,
+          "share_pct": 61.79,
+          "acc_1_pct": 38.94,
+          "acc_5_pct": 75.09
+        }
+      ],
+      "findings": [
+        "Lowest-activity users (Q1 (<=18 visits)) reach 21.47% Acc@1 and 47.17% Acc@5 over 1,397 test cases.",
+        "Highest-activity users (Q4 (>80 visits)) score 38.94% Acc@1 and 75.09% Acc@5 over 15,104 cases, reflecting larger venue repertoires that dilute top-1 concentration while maintaining strong top-5 coverage.",
+        "Mid-activity quartiles achieve balanced Acc@5 across 57.6%-64.71%."
+      ]
+    },
+    "hour_bucket": {
+      "rows": [
+        {
+          "bucket": "Afternoon (12-16)",
+          "count": 5904,
+          "share_pct": 24.15,
+          "acc_1_pct": 28.64,
+          "acc_5_pct": 61.37
+        },
+        {
+          "bucket": "Evening (17-20)",
+          "count": 8720,
+          "share_pct": 35.67,
+          "acc_1_pct": 37.16,
+          "acc_5_pct": 70.26
+        },
+        {
+          "bucket": "Morning (05-11)",
+          "count": 6476,
+          "share_pct": 26.49,
+          "acc_1_pct": 41.0,
+          "acc_5_pct": 73.93
+        },
+        {
+          "bucket": "Night (21-04)",
+          "count": 3344,
+          "share_pct": 13.68,
+          "acc_1_pct": 40.4,
+          "acc_5_pct": 71.71
+        }
+      ],
+      "findings": [
+        "Best Acc@1 bucket is Morning (05-11) (41.0%), while lowest Acc@1 is Afternoon (12-16) (28.64%).",
+        "Best Acc@5 bucket is Morning (05-11) at 73.93%.",
+        "Commute/daytime routines concentrate around repeatable hubs compared to late evening leisure exploration."
+      ]
+    },
+    "city": {
+      "rows": [
+        {
+          "bucket": "NYC",
+          "count": 3866,
+          "share_pct": 15.82,
+          "acc_1_pct": 47.67,
+          "acc_5_pct": 78.3
+        },
+        {
+          "bucket": "TKY",
+          "count": 20578,
+          "share_pct": 84.18,
+          "acc_1_pct": 34.47,
+          "acc_5_pct": 67.59
+        }
+      ],
+      "findings": [
+        "NYC (3,866 test rows) achieves 47.67% Acc@1 / 78.3% Acc@5.",
+        "Tokyo (20,578 test rows) achieves 34.47% Acc@1 / 67.59% Acc@5.",
+        "Tokyo contributes the majority of test evaluations and shows higher top-5 predictability due to structured rail/transit hubs."
+      ]
+    },
+    "novelty": {
+      "rows": [
+        {
+          "bucket": "Brand-new place",
+          "count": 3924,
+          "share_pct": 16.05,
+          "acc_1_pct": 0.51,
+          "acc_5_pct": 5.56
+        },
+        {
+          "bucket": "Revisit (other train place)",
+          "count": 14572,
+          "share_pct": 59.61,
+          "acc_1_pct": 31.05,
+          "acc_5_pct": 74.42
+        },
+        {
+          "bucket": "Same as current place",
+          "count": 5948,
+          "share_pct": 24.33,
+          "acc_1_pct": 73.86,
+          "acc_5_pct": 98.74
+        }
+      ],
+      "findings": [
+        "Brand-new unseen places (16.05% of test) drop steeply to 0.51% Acc@1 / 5.56% Acc@5 because personalized user priors assign zero weight to unvisited places.",
+        "Revisit targets (59.61% of test) achieve 31.05% Acc@1 / 74.42% Acc@5.",
+        "Immediate repeats (24.33% of test) score 73.86% Acc@1 / 98.74% Acc@5."
+      ]
+    },
+    "target_category_top10": {
+      "rows": [
+        {
+          "bucket": "Train Station",
+          "count": 16534,
+          "share_pct": 67.64,
+          "acc_1_pct": 36.89,
+          "acc_5_pct": 71.91
+        },
+        {
+          "bucket": "Subway",
+          "count": 2074,
+          "share_pct": 8.48,
+          "acc_1_pct": 39.44,
+          "acc_5_pct": 65.24
+        },
+        {
+          "bucket": "Electronics Store",
+          "count": 748,
+          "share_pct": 3.06,
+          "acc_1_pct": 6.82,
+          "acc_5_pct": 45.99
+        },
+        {
+          "bucket": "Airport",
+          "count": 454,
+          "share_pct": 1.86,
+          "acc_1_pct": 23.35,
+          "acc_5_pct": 57.49
+        },
+        {
+          "bucket": "Home (private)",
+          "count": 386,
+          "share_pct": 1.58,
+          "acc_1_pct": 77.46,
+          "acc_5_pct": 98.45
+        },
+        {
+          "bucket": "Office",
+          "count": 372,
+          "share_pct": 1.52,
+          "acc_1_pct": 64.78,
+          "acc_5_pct": 83.33
+        },
+        {
+          "bucket": "Mall",
+          "count": 293,
+          "share_pct": 1.2,
+          "acc_1_pct": 18.43,
+          "acc_5_pct": 46.42
+        },
+        {
+          "bucket": "Bookstore",
+          "count": 242,
+          "share_pct": 0.99,
+          "acc_1_pct": 16.12,
+          "acc_5_pct": 40.08
+        },
+        {
+          "bucket": "Gym / Fitness Center",
+          "count": 194,
+          "share_pct": 0.79,
+          "acc_1_pct": 70.1,
+          "acc_5_pct": 90.72
+        },
+        {
+          "bucket": "Bridge",
+          "count": 164,
+          "share_pct": 0.67,
+          "acc_1_pct": 54.27,
+          "acc_5_pct": 73.78
+        }
+      ],
+      "findings": [
+        "Highest-accuracy top category is Home (private) at 77.46% Acc@1.",
+        "Most frequent test category (Train Station, 16,534 rows) achieves 36.89% Acc@1 and 71.91% Acc@5.",
+        "Lowest Acc@1 among top-10 categories is Electronics Store (6.82%), where many competing nearby venues share similar context."
+      ]
+    }
+  }
+}

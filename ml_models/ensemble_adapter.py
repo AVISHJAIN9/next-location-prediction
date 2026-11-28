@@ -271,11 +271,11 @@ class EnsembleLocationPredictor(BaseLocationPredictor):
             gru_logits = self.gru_model(t_p, t_h, t_d)
             p_gru = torch.softmax(gru_logits, dim=-1).squeeze(0).numpy()
 
-        # 4. Markov + User Personal Prior (w_blend = 0.4 user prior + 0.6 sequential transition)
+        # 4. Markov + User Personal Prior (w_blend = 0.4 transition + 0.6 user personal prior)
         w_blend = self.markov_user_blend_weight
         p_trans = self.transition_matrix[p_idx]
         p_user = self.user_freq_matrix[u_idx]
-        p_markov_user = (1.0 - w_blend) * p_trans + w_blend * p_user
+        p_markov_user = w_blend * p_trans + (1.0 - w_blend) * p_user
 
         # 5. Ensemble Combination: weights [0.2, 0.2, 0.6]
         w_xgb, w_gru, w_mu = self.ensemble_weights

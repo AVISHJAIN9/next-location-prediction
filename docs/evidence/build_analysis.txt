@@ -1,0 +1,26 @@
+Loading database, raw Foursquare metadata, and v3_ensemble artifacts...
+Computing A1 (Dataset Profile) & A2 (Temporal Patterns)...
+Computing A3 (Revisit), A4 (Acc@1..20), A5 (Error Analysis), A6 (Calibration), A10 (Cases), A11 (Worked)...
+Computing A7 (XGBoost Gain & Markov Transitions)...
+Computing A8 (Validation Split Weight Sensitivity Grid)...
+Computing A9 (100-Iteration Warm Latency & Memory Breakdown)...
+Computing A12 (Artifact Checksums & Model Architecture Facts)...
+
+==============================================================================
+PHASE 1 ANALYSES COMPLETE IN 77.65s -> /Users/avishjain/Downloads/collegeproject/report/src/data
+==============================================================================
+Analysis                     | Summary Highlight
+------------------------------------------------------------------------------
+A1 Dataset Profile           | NYC=35,577 (651u), TKY=196,219 (2,031u)
+A2 Temporal Patterns         | NYC wknd=23.15%, TKY wknd=29.6%
+A3 Revisit Analysis          | Same=24.33%, InTrain=82.81%, New=17.19% (Oracle=82.81%)
+A4 Acc@K Curves (24,444)     | Ens Acc@1=0.3656, Acc@5=0.6928, Acc@10=0.7901, MRR=0.5118
+A5 Error Analysis (5 cuts)   | NYC Acc@5=78.3%, TKY Acc@5=67.59%
+A6 Calibration               | ECE=0.0562 (Mean conf=0.3100, Mean acc=0.3656)
+A7 Feature Gain & Markov     | Top gain: user_top_place (21.043)
+A8 Val Weight Grid (23,004)  | Deliv(0.2/0.2/0.6) Val Acc@5=0.6990, Best Acc@5=0.6991 @ (0.2/0.3/0.5)
+A9 Warm Latency (100 calls)  | NoSHAP p50=16.6ms / p95=17.17ms; SHAP=209.37ms; RSS=990.3MB
+A10 Case Studies             | 10 real cases (4 rank-1, 3 rank 3-5, 3 misses)
+A11 Worked Examples          | 2 full traces (1 NYC, 1 Tokyo, 22 features each)
+A12 Model Facts              | XGB=34,800 trees, GRU=200,040 params, 7 artifacts hashed
+==============================================================================

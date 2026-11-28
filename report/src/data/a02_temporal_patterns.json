@@ -1,0 +1,354 @@
+{
+  "source": "backend/.venv/bin/python scripts/build_analysis.py",
+  "measured_at": "2026-11-28T12:07:37Z",
+  "sample": "full curated DB population (231,796 check-ins)",
+  "seed": 42,
+  "per_city": {
+    "NYC": {
+      "total_checkins": 35577,
+      "hour_of_day": [
+        {
+          "hour": 0,
+          "count": 661,
+          "pct": 1.86
+        },
+        {
+          "hour": 1,
+          "count": 483,
+          "pct": 1.36
+        },
+        {
+          "hour": 2,
+          "count": 328,
+          "pct": 0.92
+        },
+        {
+          "hour": 3,
+          "count": 327,
+          "pct": 0.92
+        },
+        {
+          "hour": 4,
+          "count": 618,
+          "pct": 1.74
+        },
+        {
+          "hour": 5,
+          "count": 1306,
+          "pct": 3.67
+        },
+        {
+          "hour": 6,
+          "count": 2109,
+          "pct": 5.93
+        },
+        {
+          "hour": 7,
+          "count": 3015,
+          "pct": 8.47
+        },
+        {
+          "hour": 8,
+          "count": 2958,
+          "pct": 8.31
+        },
+        {
+          "hour": 9,
+          "count": 2026,
+          "pct": 5.69
+        },
+        {
+          "hour": 10,
+          "count": 1447,
+          "pct": 4.07
+        },
+        {
+          "hour": 11,
+          "count": 1587,
+          "pct": 4.46
+        },
+        {
+          "hour": 12,
+          "count": 1897,
+          "pct": 5.33
+        },
+        {
+          "hour": 13,
+          "count": 1834,
+          "pct": 5.16
+        },
+        {
+          "hour": 14,
+          "count": 1603,
+          "pct": 4.51
+        },
+        {
+          "hour": 15,
+          "count": 1504,
+          "pct": 4.23
+        },
+        {
+          "hour": 16,
+          "count": 1768,
+          "pct": 4.97
+        },
+        {
+          "hour": 17,
+          "count": 2114,
+          "pct": 5.94
+        },
+        {
+          "hour": 18,
+          "count": 2117,
+          "pct": 5.95
+        },
+        {
+          "hour": 19,
+          "count": 1747,
+          "pct": 4.91
+        },
+        {
+          "hour": 20,
+          "count": 1394,
+          "pct": 3.92
+        },
+        {
+          "hour": 21,
+          "count": 1064,
+          "pct": 2.99
+        },
+        {
+          "hour": 22,
+          "count": 891,
+          "pct": 2.5
+        },
+        {
+          "hour": 23,
+          "count": 779,
+          "pct": 2.19
+        }
+      ],
+      "day_of_week": [
+        {
+          "dow": 0,
+          "label": "Mon",
+          "count": 5923,
+          "pct": 16.65
+        },
+        {
+          "dow": 1,
+          "label": "Tue",
+          "count": 5613,
+          "pct": 15.78
+        },
+        {
+          "dow": 2,
+          "label": "Wed",
+          "count": 5142,
+          "pct": 14.45
+        },
+        {
+          "dow": 3,
+          "label": "Thu",
+          "count": 4783,
+          "pct": 13.44
+        },
+        {
+          "dow": 4,
+          "label": "Fri",
+          "count": 5879,
+          "pct": 16.52
+        },
+        {
+          "dow": 5,
+          "label": "Sat",
+          "count": 4263,
+          "pct": 11.98
+        },
+        {
+          "dow": 6,
+          "label": "Sun",
+          "count": 3974,
+          "pct": 11.17
+        }
+      ],
+      "weekday_count": 27340,
+      "weekend_count": 8237,
+      "weekday_pct": 76.85,
+      "weekend_pct": 23.15
+    },
+    "TKY": {
+      "total_checkins": 196219,
+      "hour_of_day": [
+        {
+          "hour": 0,
+          "count": 2738,
+          "pct": 1.4
+        },
+        {
+          "hour": 1,
+          "count": 251,
+          "pct": 0.13
+        },
+        {
+          "hour": 2,
+          "count": 86,
+          "pct": 0.04
+        },
+        {
+          "hour": 3,
+          "count": 72,
+          "pct": 0.04
+        },
+        {
+          "hour": 4,
+          "count": 243,
+          "pct": 0.12
+        },
+        {
+          "hour": 5,
+          "count": 1273,
+          "pct": 0.65
+        },
+        {
+          "hour": 6,
+          "count": 2947,
+          "pct": 1.5
+        },
+        {
+          "hour": 7,
+          "count": 10032,
+          "pct": 5.11
+        },
+        {
+          "hour": 8,
+          "count": 15480,
+          "pct": 7.89
+        },
+        {
+          "hour": 9,
+          "count": 10286,
+          "pct": 5.24
+        },
+        {
+          "hour": 10,
+          "count": 6295,
+          "pct": 3.21
+        },
+        {
+          "hour": 11,
+          "count": 6207,
+          "pct": 3.16
+        },
+        {
+          "hour": 12,
+          "count": 7607,
+          "pct": 3.88
+        },
+        {
+          "hour": 13,
+          "count": 7801,
+          "pct": 3.98
+        },
+        {
+          "hour": 14,
+          "count": 8008,
+          "pct": 4.08
+        },
+        {
+          "hour": 15,
+          "count": 9476,
+          "pct": 4.83
+        },
+        {
+          "hour": 16,
+          "count": 11235,
+          "pct": 5.73
+        },
+        {
+          "hour": 17,
+          "count": 14341,
+          "pct": 7.31
+        },
+        {
+          "hour": 18,
+          "count": 20637,
+          "pct": 10.52
+        },
+        {
+          "hour": 19,
+          "count": 19260,
+          "pct": 9.82
+        },
+        {
+          "hour": 20,
+          "count": 15392,
+          "pct": 7.84
+        },
+        {
+          "hour": 21,
+          "count": 11408,
+          "pct": 5.81
+        },
+        {
+          "hour": 22,
+          "count": 8592,
+          "pct": 4.38
+        },
+        {
+          "hour": 23,
+          "count": 6552,
+          "pct": 3.34
+        }
+      ],
+      "day_of_week": [
+        {
+          "dow": 0,
+          "label": "Mon",
+          "count": 28582,
+          "pct": 14.57
+        },
+        {
+          "dow": 1,
+          "label": "Tue",
+          "count": 27137,
+          "pct": 13.83
+        },
+        {
+          "dow": 2,
+          "label": "Wed",
+          "count": 26629,
+          "pct": 13.57
+        },
+        {
+          "dow": 3,
+          "label": "Thu",
+          "count": 27562,
+          "pct": 14.05
+        },
+        {
+          "dow": 4,
+          "label": "Fri",
+          "count": 28226,
+          "pct": 14.38
+        },
+        {
+          "dow": 5,
+          "label": "Sat",
+          "count": 30332,
+          "pct": 15.46
+        },
+        {
+          "dow": 6,
+          "label": "Sun",
+          "count": 27751,
+          "pct": 14.14
+        }
+      ],
+      "weekday_count": 138136,
+      "weekend_count": 58083,
+      "weekday_pct": 70.4,
+      "weekend_pct": 29.6
+    }
+  }
+}

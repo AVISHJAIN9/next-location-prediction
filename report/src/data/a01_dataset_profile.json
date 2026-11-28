@@ -1,0 +1,329 @@
+{
+  "source": "backend/.venv/bin/python scripts/build_analysis.py",
+  "measured_at": "2026-11-28T12:07:37Z",
+  "sample": "full curated DB population (231,796 check-ins)",
+  "seed": 42,
+  "per_city": {
+    "NYC": {
+      "checkins": 35577,
+      "users": 651,
+      "places": 300,
+      "date_min_utc": "2012-04-03",
+      "date_max_utc": "2013-02-16",
+      "checkins_per_user": {
+        "min": 10,
+        "median": 25.0,
+        "mean": 54.65,
+        "p90": 112.0,
+        "max": 1550
+      },
+      "visits_per_place": {
+        "min": 54,
+        "median": 93.0,
+        "mean": 118.59,
+        "p90": 163.1,
+        "max": 1068
+      },
+      "top_15_categories": [
+        {
+          "category": "Train Station",
+          "count": 3870,
+          "share_pct": 10.88
+        },
+        {
+          "category": "Home (private)",
+          "count": 3480,
+          "share_pct": 9.78
+        },
+        {
+          "category": "Subway",
+          "count": 3140,
+          "share_pct": 8.83
+        },
+        {
+          "category": "Office",
+          "count": 2806,
+          "share_pct": 7.89
+        },
+        {
+          "category": "Park",
+          "count": 1629,
+          "share_pct": 4.58
+        },
+        {
+          "category": "Gym / Fitness Center",
+          "count": 1591,
+          "share_pct": 4.47
+        },
+        {
+          "category": "Neighborhood",
+          "count": 1486,
+          "share_pct": 4.18
+        },
+        {
+          "category": "Airport",
+          "count": 1359,
+          "share_pct": 3.82
+        },
+        {
+          "category": "Hotel",
+          "count": 987,
+          "share_pct": 2.77
+        },
+        {
+          "category": "Bridge",
+          "count": 886,
+          "share_pct": 2.49
+        },
+        {
+          "category": "Food & Drink Shop",
+          "count": 855,
+          "share_pct": 2.4
+        },
+        {
+          "category": "Bar",
+          "count": 848,
+          "share_pct": 2.38
+        },
+        {
+          "category": "Road",
+          "count": 805,
+          "share_pct": 2.26
+        },
+        {
+          "category": "Deli / Bodega",
+          "count": 762,
+          "share_pct": 2.14
+        },
+        {
+          "category": "Plaza",
+          "count": 760,
+          "share_pct": 2.14
+        }
+      ]
+    },
+    "TKY": {
+      "checkins": 196219,
+      "users": 2031,
+      "places": 300,
+      "date_min_utc": "2012-04-03",
+      "date_max_utc": "2013-02-16",
+      "checkins_per_user": {
+        "min": 10,
+        "median": 62.0,
+        "mean": 96.61,
+        "p90": 214.0,
+        "max": 1216
+      },
+      "visits_per_place": {
+        "min": 222,
+        "median": 374.5,
+        "mean": 654.06,
+        "p90": 1060.1,
+        "max": 12335
+      },
+      "top_15_categories": [
+        {
+          "category": "Train Station",
+          "count": 155581,
+          "share_pct": 79.29
+        },
+        {
+          "category": "Subway",
+          "count": 17070,
+          "share_pct": 8.7
+        },
+        {
+          "category": "Electronics Store",
+          "count": 6375,
+          "share_pct": 3.25
+        },
+        {
+          "category": "Mall",
+          "count": 2348,
+          "share_pct": 1.2
+        },
+        {
+          "category": "Bookstore",
+          "count": 1891,
+          "share_pct": 0.96
+        },
+        {
+          "category": "Airport",
+          "count": 1643,
+          "share_pct": 0.84
+        },
+        {
+          "category": "Hobby Shop",
+          "count": 1127,
+          "share_pct": 0.57
+        },
+        {
+          "category": "Arcade",
+          "count": 1104,
+          "share_pct": 0.56
+        },
+        {
+          "category": "Convention Center",
+          "count": 1054,
+          "share_pct": 0.54
+        },
+        {
+          "category": "Light Rail",
+          "count": 838,
+          "share_pct": 0.43
+        },
+        {
+          "category": "Record Shop",
+          "count": 721,
+          "share_pct": 0.37
+        },
+        {
+          "category": "Bridge",
+          "count": 659,
+          "share_pct": 0.34
+        },
+        {
+          "category": "Sculpture Garden",
+          "count": 587,
+          "share_pct": 0.3
+        },
+        {
+          "category": "Stadium",
+          "count": 540,
+          "share_pct": 0.28
+        },
+        {
+          "category": "Office",
+          "count": 505,
+          "share_pct": 0.26
+        }
+      ]
+    }
+  },
+  "overall": {
+    "total_checkins": 231796,
+    "total_users": 2682,
+    "total_places": 600,
+    "total_categories": 70,
+    "splits": {
+      "seed": 2682,
+      "train": 181666,
+      "val": 23004,
+      "test": 24444
+    },
+    "top_15_categories": [
+      {
+        "category": "Train Station",
+        "count": 159451,
+        "share_pct": 68.79
+      },
+      {
+        "category": "Subway",
+        "count": 20210,
+        "share_pct": 8.72
+      },
+      {
+        "category": "Electronics Store",
+        "count": 6635,
+        "share_pct": 2.86
+      },
+      {
+        "category": "Home (private)",
+        "count": 3480,
+        "share_pct": 1.5
+      },
+      {
+        "category": "Office",
+        "count": 3311,
+        "share_pct": 1.43
+      },
+      {
+        "category": "Airport",
+        "count": 3002,
+        "share_pct": 1.3
+      },
+      {
+        "category": "Mall",
+        "count": 2765,
+        "share_pct": 1.19
+      },
+      {
+        "category": "Bookstore",
+        "count": 2045,
+        "share_pct": 0.88
+      },
+      {
+        "category": "Park",
+        "count": 1629,
+        "share_pct": 0.7
+      },
+      {
+        "category": "Gym / Fitness Center",
+        "count": 1591,
+        "share_pct": 0.69
+      },
+      {
+        "category": "Bridge",
+        "count": 1545,
+        "share_pct": 0.67
+      },
+      {
+        "category": "Neighborhood",
+        "count": 1486,
+        "share_pct": 0.64
+      },
+      {
+        "category": "Arcade",
+        "count": 1326,
+        "share_pct": 0.57
+      },
+      {
+        "category": "Bar",
+        "count": 1237,
+        "share_pct": 0.53
+      },
+      {
+        "category": "Stadium",
+        "count": 1194,
+        "share_pct": 0.52
+      }
+    ]
+  },
+  "cleaning_funnel": [
+    {
+      "stage": "Raw Foursquare TSMC2014 records",
+      "nyc": 227428,
+      "tky": 573703,
+      "total": 801131
+    },
+    {
+      "stage": "Filtered to 600 top venues & 2,682 users",
+      "nyc": 35624,
+      "tky": 196421,
+      "total": 232045
+    },
+    {
+      "stage": "After consecutive identical-visit deduplication",
+      "nyc": 35577,
+      "tky": 196219,
+      "total": 231796
+    },
+    {
+      "stage": "Chronological split: seed context (1st visit/user)",
+      "total": 2682
+    },
+    {
+      "stage": "Chronological split: train targets (~80%)",
+      "total": 181666
+    },
+    {
+      "stage": "Chronological split: validation targets (~10%)",
+      "total": 23004
+    },
+    {
+      "stage": "Chronological split: test targets (~10%)",
+      "total": 24444
+    }
+  ]
+}

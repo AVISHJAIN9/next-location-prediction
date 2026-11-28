@@ -1,0 +1,103 @@
+{
+  "source": "backend/.venv/bin/python scripts/build_analysis.py",
+  "measured_at": "2026-11-28T12:07:37Z",
+  "sample": "full test split (24,444 rows)",
+  "seed": 42,
+  "test_instances": 24444,
+  "same_as_current": {
+    "count": 5948,
+    "pct": 24.33
+  },
+  "already_visited_in_train": {
+    "count": 20242,
+    "pct": 82.81
+  },
+  "brand_new_place": {
+    "count": 4202,
+    "pct": 17.19
+  },
+  "oracle_ceiling_theoretical_history_only_pct": 82.81,
+  "oracle_history_freq_acck": [
+    {
+      "k": 1,
+      "acc_pct": 32.16
+    },
+    {
+      "k": 2,
+      "acc_pct": 47.33
+    },
+    {
+      "k": 3,
+      "acc_pct": 55.72
+    },
+    {
+      "k": 4,
+      "acc_pct": 61.26
+    },
+    {
+      "k": 5,
+      "acc_pct": 65.11
+    },
+    {
+      "k": 6,
+      "acc_pct": 68.23
+    },
+    {
+      "k": 7,
+      "acc_pct": 70.32
+    },
+    {
+      "k": 8,
+      "acc_pct": 72.17
+    },
+    {
+      "k": 9,
+      "acc_pct": 73.47
+    },
+    {
+      "k": 10,
+      "acc_pct": 74.63
+    },
+    {
+      "k": 11,
+      "acc_pct": 75.53
+    },
+    {
+      "k": 12,
+      "acc_pct": 76.41
+    },
+    {
+      "k": 13,
+      "acc_pct": 77.04
+    },
+    {
+      "k": 14,
+      "acc_pct": 77.65
+    },
+    {
+      "k": 15,
+      "acc_pct": 78.29
+    },
+    {
+      "k": 16,
+      "acc_pct": 78.69
+    },
+    {
+      "k": 17,
+      "acc_pct": 79.14
+    },
+    {
+      "k": 18,
+      "acc_pct": 79.52
+    },
+    {
+      "k": 19,
+      "acc_pct": 79.9
+    },
+    {
+      "k": 20,
+      "acc_pct": 80.18
+    }
+  ],
+  "why_history_baseline_is_strong": "In 82.81% of all 24,444 test transitions, the user's next venue was already visited during the training split (only 17.19% are brand-new venues within the 600-place set). Because each user concentrates visits in a compact anchor set (personal top-1 frequency and 1-step Markov transitions), a simple frequency+transition blend already captures the majority of repeat mobility."
+}

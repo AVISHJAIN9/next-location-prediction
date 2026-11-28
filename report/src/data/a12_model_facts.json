@@ -1,0 +1,171 @@
+{
+  "source": "backend/.venv/bin/python scripts/build_analysis.py",
+  "measured_at": "2026-11-28T12:07:37Z",
+  "sample": "ml_models/artifacts/v3_ensemble inspection",
+  "seed": 42,
+  "xgboost": {
+    "rounds": 58,
+    "classes": 600,
+    "total_trees": 34800,
+    "features": 22,
+    "file_size_bytes": 75578199
+  },
+  "gru": {
+    "seq_len": 10,
+    "n_places": 600,
+    "pad_ids": {
+      "place": 600,
+      "hour": 24,
+      "dow": 7
+    },
+    "embedding_dims": {
+      "place": 64,
+      "hour": 16,
+      "dow": 8,
+      "concat_input": 88
+    },
+    "hidden_size": 128,
+    "total_parameters": 200040,
+    "layers": [
+      {
+        "name": "pe.weight",
+        "shape": [
+          601,
+          64
+        ],
+        "params": 38464
+      },
+      {
+        "name": "he.weight",
+        "shape": [
+          25,
+          16
+        ],
+        "params": 400
+      },
+      {
+        "name": "de.weight",
+        "shape": [
+          8,
+          8
+        ],
+        "params": 64
+      },
+      {
+        "name": "gru.weight_ih_l0",
+        "shape": [
+          384,
+          88
+        ],
+        "params": 33792
+      },
+      {
+        "name": "gru.weight_hh_l0",
+        "shape": [
+          384,
+          128
+        ],
+        "params": 49152
+      },
+      {
+        "name": "gru.bias_ih_l0",
+        "shape": [
+          384
+        ],
+        "params": 384
+      },
+      {
+        "name": "gru.bias_hh_l0",
+        "shape": [
+          384
+        ],
+        "params": 384
+      },
+      {
+        "name": "fc.weight",
+        "shape": [
+          600,
+          128
+        ],
+        "params": 76800
+      },
+      {
+        "name": "fc.bias",
+        "shape": [
+          600
+        ],
+        "params": 600
+      }
+    ]
+  },
+  "markov_user_tables": {
+    "transition_shape": [
+      600,
+      600
+    ],
+    "user_freq_shape": [
+      2682,
+      600
+    ],
+    "global_pop_shape": [
+      600
+    ],
+    "blend_weight_user_prior": 0.4
+  },
+  "ensemble": {
+    "names": [
+      "XGBoost",
+      "GRU",
+      "Markov+User"
+    ],
+    "weights": [
+      0.2,
+      0.2,
+      0.6
+    ]
+  },
+  "artifacts_sha256": [
+    {
+      "filename": "gru_model.pt",
+      "size_bytes": 803629,
+      "size_human": "784.8 KB",
+      "sha256": "a0dd02023086dbb1e5d9a721187d9684e1bf7d7ac32dd1480c178b0c344e1fe1"
+    },
+    {
+      "filename": "markov_user_tables.npz",
+      "size_bytes": 1069122,
+      "size_human": "1.02 MB",
+      "sha256": "e63acc83a9a83b0b2a2dbe77466ed1d5c9281da1cdd7f5489a1dbae12faf4f5f"
+    },
+    {
+      "filename": "place_index.json",
+      "size_bytes": 65739,
+      "size_human": "64.2 KB",
+      "sha256": "00b4e8e2a2acc2937d6a7077d8866d2181a292c685e487b6d7b895662951b1aa"
+    },
+    {
+      "filename": "places_meta.csv",
+      "size_bytes": 45463,
+      "size_human": "44.4 KB",
+      "sha256": "818229fbd127e1a58de97dc097f90ca21bc1bc30143568b905eef12452a8b3e2"
+    },
+    {
+      "filename": "results_plot.png",
+      "size_bytes": 56986,
+      "size_human": "55.7 KB",
+      "sha256": "d579822b0bd318d48659dc0ea355bf7a481036e8edc5e68f60992ba11e891a9a"
+    },
+    {
+      "filename": "results_table.csv",
+      "size_bytes": 299,
+      "size_human": "0.3 KB",
+      "sha256": "dc644d4e8cc65755ee312991875e33473ab9ed652286a6280b3866d44badaf22"
+    },
+    {
+      "filename": "xgb_model.ubj",
+      "size_bytes": 75578199,
+      "size_human": "72.08 MB",
+      "sha256": "e09d6ffb68f91d7ba4a2c4941efadaa07d681ab759060deeb61e80ebc486426c"
+    }
+  ]
+}
