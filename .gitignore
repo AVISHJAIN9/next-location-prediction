@@ -34,7 +34,11 @@ htmlcov/
 
 # Databases & local storage
 *.db
+*.db-shm
+*.db-wal
 *.sqlite
+*.sqlite-shm
+*.sqlite-wal
 *.sqlite3
 next_location.db
 backend/next_location.db
@@ -42,15 +46,27 @@ backend/backups/
 
 # Environment variables & secrets
 .env
+.env.*
+!.env.example
 backend/.env
+frontend/.env
 *.local
 
-# Node / Frontend
+# Node / Frontend / Report build outputs
 node_modules/
 dist/
+build/
+.next/
+coverage/
 
-# Large Model Artifacts (> 50 MB)
-ml_models/artifacts/**/*.ubj
+# IDE, Notebooks, Logs, & Release Reports
+.idea/
+.vscode/
+*.log
+.ipynb_checkpoints/
+PUSH_REPORT.md
+
+# Large Model Packages / Exports (xgb_model.ubj is tracked via Git LFS)
 model_package/
 model_package.zip
 *.zip
