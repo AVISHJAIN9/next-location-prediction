@@ -241,6 +241,27 @@ Mounted at `/`, `/api`, and `/api/v1` (interactive Swagger docs at [http://local
 
 ---
 
+## Documentation
+
+The full 12-part engineering and reviewer handbook lives in [docs/handbook/](docs/handbook/README.md):
+
+1. [01 — Overview, Audience & Architectural Scope](docs/handbook/01-overview-and-scope.md)
+2. [02 — Repository Layout & Entry Points](docs/handbook/02-repository-layout-and-entry-points.md)
+3. [03 — Local Setup, Environment Variables & Runbooks](docs/handbook/03-local-setup-and-runbooks.md)
+4. [04 — System Architecture & End-to-End Data Flow](docs/handbook/04-system-architecture-and-data-flow.md)
+5. [05 — Backend API, Routers & Core Services](docs/handbook/05-backend-api-and-services.md)
+6. [06 — Database Schema, Migrations & Seeding](docs/handbook/06-database-schema-migrations-and-seeding.md)
+7. [07 — ML Pipeline, Models & Evaluation](docs/handbook/07-ml-pipeline-models-and-evaluation.md)
+8. [08 — Frontend Architecture, Pages & 3D Map Engine](docs/handbook/08-frontend-architecture-and-ui-guide.md)
+9. [09 — Security, Privacy & DPDP Compliance](docs/handbook/09-security-privacy-and-compliance.md)
+10. [10 — Testing, Verification & Audits](docs/handbook/10-testing-verification-and-audits.md)
+11. [11 — Technical Report App, Slides & Operations Scripts](docs/handbook/11-report-slides-and-ops-scripts.md)
+12. [12 — Contributing, Known Limitations & Roadmap](docs/handbook/12-contributing-limitations-roadmap.md)
+
+- **Master Engineering Roadmap:** [#71 — `[Tracker] NextLoc Roadmap`](https://github.com/AVISHJAIN9/next-location-prediction/issues/71)
+
+---
+
 ## License
 
 Licensed under the [MIT License](LICENSE).
