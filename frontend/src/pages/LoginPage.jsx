@@ -58,6 +58,22 @@ export const LoginPage = () => {
     }
   };
 
+  const handleDemoCredentialLogin = async () => {
+    try {
+      setEmail('aarav@demo.local');
+      setPassword('password123');
+      setFormError('');
+      setLoading(true);
+      await login('aarav@demo.local', 'password123');
+      addToast('Demo session authorized successfully.', 'success');
+      navigate('/predict');
+    } catch (err) {
+      setFormError(err.message || 'Demo login failed. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleQuickDemoLogin = async (demoUserId, name) => {
     try {
       setActivePersonaId(demoUserId);
@@ -235,6 +251,16 @@ export const LoginPage = () => {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </>
               )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleDemoCredentialLogin}
+              disabled={loading}
+              className="mt-3 w-full rounded-xl border border-emerald-500/20 bg-emerald-500/[0.07] px-3 py-2 text-left text-xs text-stone-600 dark:text-zinc-300 hover:bg-emerald-500/[0.12] transition-colors disabled:opacity-50"
+            >
+              <span className="font-semibold text-emerald-600 dark:text-emerald-400">Demo credentials:</span>{' '}
+              <span className="font-mono">aarav@demo.local</span> / <span className="font-mono">password123</span>
             </button>
           </form>
 

@@ -68,12 +68,12 @@ echo  - FastAPI Backend:    http://localhost:8000
 echo  - Interactive Docs:   http://localhost:8000/docs
 echo  - WebSocket Stream:   ws://localhost:8000/ws/location/{user_id}
 echo.
-echo  Demo Accounts (password: demo123):
-echo    1. aditi@urbantech.in   (Tech Professional / Indiranagar)
-echo    2. rahul@student.in     (University Student / Malleshwaram)
-echo    3. priya@freelance.in   (Freelance Designer / Koramangala)
-echo    4. vikram@execblr.in    (Corporate Executive / Whitefield)
-echo    5. sneha@fitnessblr.in  (Fitness ^& Health / HSR Layout)
+echo  Demo Accounts (password: password123):
+echo    1. aarav@demo.local     (Daily Commuter / Indiranagar)
+echo    2. maya@demo.local      (University Student / Jayanagar)
+echo    3. rohan@demo.local     (Remote Developer / Koramangala)
+echo    4. priya@demo.local     (Fitness ^& Cafe / HSR Layout)
+echo    5. coldstart@demo.local (Cold-Start Persona / Zero History)
 echo ==================================================================
 echo.
 
