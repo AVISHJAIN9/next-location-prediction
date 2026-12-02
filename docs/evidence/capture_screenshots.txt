@@ -1,0 +1,40 @@
+Captured login.webp: 56.4 KB (q=0.8, 5 callouts)
+Captured register.webp: 51.2 KB (q=0.8, 4 callouts)
+Captured predict_nyc.webp: 69.2 KB (q=0.8, 10 callouts)
+Captured map_nyc.webp: 33.7 KB (q=0.8, 6 callouts)
+Captured insights.webp: 38.8 KB (q=0.8, 4 callouts)
+Captured dashboard_benchmarks.webp: 49.0 KB (q=0.8, 4 callouts)
+Captured dashboard_telemetry.webp: 54.9 KB (q=0.8, 3 callouts)
+Captured dashboard_ops.webp: 59.9 KB (q=0.8, 3 callouts)
+Captured dashboard_drift.webp: 33.1 KB (q=0.8, 0 callouts)
+Captured privacy.webp: 55.8 KB (q=0.8, 0 callouts)
+Traceback (most recent call last):
+  File "/Users/avishjain/Downloads/collegeproject/scripts/capture_screenshots.py", line 386, in <module>
+    main()
+  File "/Users/avishjain/Downloads/collegeproject/scripts/capture_screenshots.py", line 304, in main
+    page.goto(f"{BASE_URL}/login", wait_until="networkidle")
+  File "/Users/avishjain/Downloads/collegeproject/backend/.venv/lib/python3.11/site-packages/playwright/sync_api/_generated.py", line 18561, in goto
+    self._sync(
+  File "/Users/avishjain/Downloads/collegeproject/backend/.venv/lib/python3.11/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/Users/avishjain/Downloads/collegeproject/backend/.venv/lib/python3.11/site-packages/playwright/_impl/page.py", line 600, in goto
+    return await self._main_frame.goto(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/avishjain/Downloads/collegeproject/backend/.venv/lib/python3.11/site-packages/playwright/_impl/frame.py", line 217, in goto
+    await self._channel.goto(
+  File "/Users/avishjain/Downloads/collegeproject/backend/.venv/lib/python3.11/site-packages/playwright/_impl/channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/Users/avishjain/Downloads/collegeproject/backend/.venv/lib/python3.11/site-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/Users/avishjain/Downloads/collegeproject/backend/.venv/lib/python3.11/site-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/avishjain/Downloads/collegeproject/backend/.venv/lib/python3.11/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "http://localhost:5173/login", waiting until "networkidle"
+

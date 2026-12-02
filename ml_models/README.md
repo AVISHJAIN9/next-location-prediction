@@ -70,9 +70,17 @@ class BaseLocationPredictor(ABC):
 
 ---
 
-## 3. Large Artifact Handling
+## 3. Large Artifact Handling (Git LFS)
 
-Large model binaries (> 50 MB, notably `xgb_model.ubj` at 75 MB) are tracked via `.gitignore` to prevent repository bloat. To obtain them, unzip the delivery package `model_package.zip` into `ml_models/artifacts/v3_ensemble/`. Run `python scripts/verify_package_loads.py` to validate integrity.
+Large model binaries (> 50 MB, notably `ml_models/artifacts/v3_ensemble/xgb_model.ubj` at ~72 MB) are tracked using **Git LFS** (`.gitattributes`). After cloning the repository, ensure Git LFS is installed and pull the binary weights:
+
+```bash
+git lfs install
+git lfs pull
+python scripts/verify_package_loads.py
+```
+
+If you train a replacement model from scratch or export from Kaggle/Colab, place the updated weights in `ml_models/artifacts/v3_ensemble/` (or a new versioned subfolder) and validate integrity with `scripts/verify_package_loads.py`.
 
 When your trained models are ready from Kaggle, Google Colab, or local training, follow these **3 simple steps**:
 

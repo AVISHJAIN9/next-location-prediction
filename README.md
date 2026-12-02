@@ -1,196 +1,246 @@
-# Next Location Prediction Platform (Strictly Localhost Full-Stack)
+# NextLoc — Next Location Prediction Platform
 
-A production-grade, full-stack human mobility intelligence platform that predicts a user's next visited location (Top-K venue ranking and H3 spatial hexagon classification) using contextual spatio-temporal features, explainable AI attributions, and real-time interactive Leaflet maps.
+A full-stack human mobility intelligence platform that predicts a user's next visited venue (Top-K venue ranking and H3 spatial hexagon classification) using contextual spatio-temporal features, explainable AI attributions, real-time WebSocket check-in streams, and interactive 2D/3D maps.
 
 > [!IMPORTANT]
-> **Strict Localhost Architectural Scope:**  
-> This platform runs **strictly locally on `localhost`**. It requires **zero external cloud services, zero Docker containers, zero external database daemons (no PostgreSQL/PostGIS server, no Redis server)**. Persistence is handled by SQLite in WAL mode via SQLAlchemy 2.0 and Alembic, with in-process caching, in-memory rate limiting, and in-memory ring-buffer telemetry.
+> **Strictly Localhost Architectural Scope:**  
+> The primary application (`frontend/` + `backend/` + `ml_models/`) runs **strictly locally on `localhost`** with **zero external cloud databases or Docker daemons required**. Persistence uses SQLite in WAL mode via SQLAlchemy 2.0 and Alembic, paired with in-memory TTL caching, sliding-window rate limiting, and ring-buffer telemetry.
 
 ---
 
 ## Architecture Overview
 
-```
+```text
                       Browser Client (React 18 + Vite)
                            http://localhost:5173
                                      │
            ┌─────────────────────────┼─────────────────────────┐
            │ HTTP (Fetch API)        │                         │ WebSocket (Live Stream)
            ▼                         ▼                         ▼
-   FastAPI REST API         Vite Dev Proxy            WebSocket Manager
-http://localhost:8000     (auto CORS / routes)    ws://localhost:8000/ws/location/{id}
+   FastAPI REST API         Vite Dev Server           WebSocket Manager
+http://localhost:8000     (CORS / Dev UI)      ws://localhost:8000/ws/location/{id}
            │
  ┌─────────┴────────────────────────────────────────────────────────┐
  │ In-Process Backend Services (Python 3.10+)                       │
- │  ├── In-Memory TTL Cache (cachetools, maxsize=1024, TTL=180s)    │
- │  ├── Sliding-Window Rate Limiter (60 req/min per IP/token)       │
- │  ├── Telemetry Store (Ring Buffer, 500 samples, p50/p95/p99)     │
- │  ├── 37-Feature Real-Time Builder (Temporal, Spatial, Mobility) │
- │  ├── Pluggable Model Registry (v1.0 Markov, v2.0 Ensemble)       │
+ │  ├── In-Memory TTL Cache (cachetools)                            │
+ │  ├── Sliding-Window Rate Limiter (per IP / auth token)           │
+ │  ├── Telemetry Store (Ring Buffer, p50/p95/p99 latency)          │
+ │  ├── 37-Feature Real-Time Builder (Temporal, Spatial, Mobility)  │
+ │  ├── Pluggable Model Registry (v1.0 Markov, v2.0 Routine, v3.0)  │
  │  ├── H3 Hexagonal Spatial Engine (Resolution 8 Hexagons)         │
- │  └── Deterministic A/B Routing Controller                        │
+ │  └── Deterministic A/B Routing & Drift Monitor                   │
  └─────────┬────────────────────────────────────────────────────────┘
            │
            ▼
-    SQLite Database (WAL Mode + busy_timeout=5000 + synchronous=NORMAL)
-        backend/next_location.db (9 Normalized Tables)
+    SQLite Database (WAL Mode via SQLAlchemy 2.0 + Alembic)
+        backend/next_location.db
 ```
+
+---
+
+## Tech Stack
+
+- **Frontend (`frontend/`)**: React 18, Vite 5, Tailwind CSS, React Router 6, Leaflet (`react-leaflet`), MapLibre GL, Deck.gl 9, Recharts, Framer Motion, Vitest
+- **Backend (`backend/`)**: FastAPI, Uvicorn, Pydantic v2 (`pydantic-settings`), SQLAlchemy 2.0, Alembic, `h3`, `python-jose`, `passlib`/`bcrypt`, `cachetools`, `httpx`, Pytest
+- **Database**: SQLite (WAL mode) with Alembic migrations (`backend/alembic/`)
+- **AI / ML (`ml_models/`)**: XGBoost (`xgb_model.ubj` via Git LFS), PyTorch (`gru_model.pt`), NumPy/SciPy Markov-User transition tables (`markov_user_tables.npz`), scikit-learn, pandas
+- **Technical Report & Slides (`report/`, `slides/`)**: Vue 3 + Vite single-file technical report (`report/`) and self-contained HTML/PDF slide deck (`slides/`)
 
 ---
 
 ## Key Features
 
-### 1. Interactive History Map (`/history`)
-- **Multi-Layer Leaflet Map**: Switches between OpenStreetMap (Light mode) and CartoDB Dark Matter (Dark mode) automatically.
-- **Venue Markers & Polylines**: Distinct category-coded markers with numbered sequence badges and chronological trajectory lines.
-- **Interactive Time Slider**: Replay user movements step-by-step or scrub across 12-hour session windows.
-- **Category & Date Filters**: Filter check-ins across 10 categories (`Home`, `Office`, `Cafe`, `Gym`, `Metro Station`, `Restaurant`, `Park`, `Shopping Mall`, `University`, `Hospital`).
-- **Live Location WebSocket Stream**: Real-time GPS check-in broadcasts rendered dynamically on map.
-- **Manual Check-In & DPDP CSV Export**: One-click check-in modal and anonymized CSV download.
-
-### 2. Prediction Studio (`/predict`)
-- **Context-Aware Inference**: Generates Top-K next-venue predictions under a strict `< 300ms` SLA budget.
-- **H3 Confidence Heatmap**: Renders geographic probability distributions as resolution-8 hexagonal polygons with 1-ring spatial decay.
-- **What-If Scenario Simulator**: Override day of week, hour of day, weather conditions, and transport mode to inspect predicted route shifts.
-- **XAI Explainability Cards**: Top-4 SHAP-style feature attributions per candidate venue with color-coded directional impacts.
-- **Continuous Feedback Loop**: Submit thumbs-up / thumbs-down accuracy ratings directly into SQLite for online evaluation.
-
-### 3. Model Comparison & Telemetry Dashboard (`/dashboard`)
-- **Real-Time KPI Strip**: Active model version, p95 prediction latency compliance, cache hit rate, and active WebSockets.
-- **Model Offline Benchmark Chart**: Grouped bar visualization comparing Top-1, Top-5, Top-10 Accuracy, and MRR.
-- **Live A/B Experimentation Panel**: Toggle traffic splitting (50/50 A/B routing between `v1.0` Markov and `v2.0` Ensemble).
-- **Latency Distribution Histogram**: Displays p50, p95, and p99 percentiles against the `< 300ms` reference line.
-- **Cache Diagnostics**: Real-time view of TTL cache size, hit/miss counter, and manual cache purge button.
-- **Batch Prediction Runner**: Asynchronous background job processor for batch inference over multiple user IDs.
-
-### 4. Privacy & DPDP Act Compliance (`/privacy`)
-- **Consent Gate**: Strict consent requirement before location logging or predictive tracking.
-- **Right to be Forgotten**: One-click complete account and check-in history purge.
-- **Data Anonymization**: CSV export masks PII and rounds coordinates to protect user privacy.
-
----
-
-## Quickstart (1-Click Local Launch)
-
-### Prerequisites
-- **Python 3.10+** (`python3 --version`)
-- **Node.js 18+** (`node -v` and `npm -v`)
-
-### macOS / Linux
-```bash
-./start_dev.sh
-```
-The script automatically:
-1. Validates host environment dependencies (Python 3.10+ and Node.js).
-2. Provisions `backend/.venv` and installs Python packages if missing.
-3. Installs frontend `node_modules` via `npm` if missing.
-4. Checks for SQLite database `backend/next_location.db`; runs Alembic migrations and seeds 40 Bengaluru venues and 5 demo personas if not initialized.
-5. Launches FastAPI (`http://localhost:8000`) and Vite (`http://localhost:5173`).
-6. Traps `SIGINT`/`SIGTERM` to cleanly terminate all processes upon exit.
-
-### Windows
-```cmd
-start_dev.bat
-```
-
----
-
-## Platform URLs & Demo Accounts
-
-| Service | Localhost URL |
-| :--- | :--- |
-| **Frontend Web Application** | [http://localhost:5173](http://localhost:5173) |
-| **FastAPI Backend Root** | [http://localhost:8000](http://localhost:8000) |
-| **Interactive API Docs (Swagger)** | [http://localhost:8000/docs](http://localhost:8000/docs) |
-| **ReDoc Specification** | [http://localhost:8000/redoc](http://localhost:8000/redoc) |
-| **Live WebSocket Endpoint** | `ws://localhost:8000/ws/location/{user_id}` |
-
-### Pre-Seeded Bengaluru Demo Personas (Password: `demo123`)
-
-| User ID | Email | Persona / Neighborhood | Primary Trajectory Pattern |
-| :---: | :--- | :--- | :--- |
-| **1** | `aditi@urbantech.in` | Tech Professional (Indiranagar / MG Road) | Home $\rightarrow$ Third Wave Coffee $\rightarrow$ Tech Park $\rightarrow$ Cult.fit $\rightarrow$ Toit |
-| **2** | `rahul@student.in` | University Student (Malleshwaram / IISc) | Hostel $\rightarrow$ IISc Library $\rightarrow$ CTR Dosa $\rightarrow$ Orion Mall $\rightarrow$ Metro |
-| **3** | `priya@freelance.in` | Freelance Designer (Koramangala) | Studio $\rightarrow$ DYU Art Cafe $\rightarrow$ Co-working Space $\rightarrow$ Forum South |
-| **4** | `vikram@execblr.in` | Corporate Executive (Whitefield / ITPL) | Villa $\rightarrow$ ITPL Boardroom $\rightarrow$ Windmills Craftworks $\rightarrow$ Hotel |
-| **5** | `sneha@fitnessblr.in` | Fitness & Health (HSR Layout) | Apartment $\rightarrow$ Cult HSR $\rightarrow$ Organic Cafe $\rightarrow$ Agara Lake Park |
-
----
-
-## Machine Learning Integration Guide
-
-The system uses a decoupled, pluggable model architecture. ML practitioners can develop models in Kaggle, Colab, or local Jupyter notebooks and plug them in without altering the backend or database.
-
-See [ml_models/README.md](file:///Users/avishjain/Downloads/collegeprojrandwe/ml_models/README.md) for full documentation and code templates.
-
-```python
-from ml_models.adapter import BaseLocationPredictor
-
-class CustomTrainedPredictor(BaseLocationPredictor):
-    model_name = "LightGBM Spatial Ranker"
-    model_version = "v3.0"
-
-    def predict(self, context_features, candidate_features, places_map, top_k=5):
-        # 1. Format 37 features
-        # 2. Score candidate venues
-        # 3. Return calibrated Top-K with SHAP explanations
-        return [...]
-```
-
----
-
-## Verification & Testing
-
-### 1. Run Complete Pytest Suite
-```bash
-backend/.venv/bin/pytest -v
-```
-Runs all 26 unit and end-to-end integration tests (health, auth, DPDP consent, 37-feature builder, spatial H3, prediction routes, cache invalidation, and complete user journey).
-
-### 2. Frontend Production Build
-```bash
-cd frontend && npm run build
-```
-Executes Vite production build verifying zero bundling errors and clean asset generation.
-
-### 3. Concurrent Local Load Test
-```bash
-backend/.venv/bin/python scripts/load_test.py --base-url http://127.0.0.1:8000 --users 15 --requests 90 --save-report docs/LOAD_TEST_REPORT.md
-```
-Validates throughput (>150 req/sec) and verifies our `< 300ms` p95 prediction SLA budget under 15 concurrent client workers. Report saved to [docs/LOAD_TEST_REPORT.md](file:///Users/avishjain/Downloads/collegeprojrandwe/docs/LOAD_TEST_REPORT.md).
+1. **Interactive History & 3D Trajectory Map (`/map`)**: Multi-layer Leaflet and MapLibre/Deck.gl maps, chronological trajectory replay, category/date filters, manual check-ins, live WebSocket location stream, and DPDP anonymized CSV export.
+2. **Prediction Studio (`/predict`)**: Top-K next-venue inference (`< 300ms` SLA budget), H3 confidence heatmap, What-If scenario simulator (hour, day, weather, transport mode), SHAP-style feature attributions, and user feedback logging.
+3. **Model Comparison & Telemetry Dashboard (`/dashboard`)**: KPI strip, model benchmark charts, live A/B routing controls, latency percentiles, cache diagnostics, drift monitoring, and batch inference jobs.
+4. **Mobility Insights (`/insights`)**: Circadian activity heatmap, mobility DNA profile, and venue transition flow graph.
+5. **Privacy & DPDP Compliance (`/privacy`)**: Explicit consent management and one-click Right to be Forgotten data purge (`DELETE /privacy/my-data`).
 
 ---
 
 ## Repository Structure
 
 ```text
-├── backend/
+├── backend/                 # Primary FastAPI service, SQLAlchemy models, Alembic, pytest suite
+│   ├── alembic/             # Database migration scripts
 │   ├── app/
 │   │   ├── api/routes/      # auth, checkins, places, predictions, privacy, ws, health
 │   │   ├── core/            # config, spatial (H3), security, cache, rate_limit, telemetry
-│   │   ├── db/              # SQLAlchemy session, engine (WAL pragmas), base_class
-│   │   ├── models/          # 9 ORM models (User, Place, CheckIn, Session, Split, Feature, ...)
-│   │   ├── schemas/         # Strict Pydantic v2 validation schemas
-│   │   └── services/        # feature_builder (37 features), model_registry, ab_testing
-│   ├── alembic/             # Database migration versions
-│   ├── tests/               # 26 comprehensive pytest integration suites
-│   ├── requirements.txt     # Python backend dependencies
-│   └── next_location.db     # SQLite database file (WAL mode)
-├── frontend/
+│   │   ├── db/              # SQLAlchemy session (SQLite WAL pragmas) & base models
+│   │   ├── models/          # ORM models (User, Place, CheckIn, Session, Feature, Feedback, ...)
+│   │   ├── schemas/         # Pydantic v2 request/response schemas
+│   │   └── services/        # feature_builder, model_registry, ab_testing, drift_monitor, weather
+│   ├── tests/               # Pytest unit & integration tests
+│   ├── .env.example         # Backend environment variable template
+│   └── requirements.txt     # Backend Python dependencies
+├── frontend/                # Primary React 18 + Vite web application
 │   ├── src/
-│   │   ├── components/      # map/, predict/, dashboard/, history/, common/
-│   │   ├── context/         # AuthContext, ThemeContext, ToastContext
-│   │   ├── pages/           # LoginPage, RegisterPage, HistoryMapPage, PredictionPage, DashboardPage
-│   │   └── services/api.js  # Centralized Axios HTTP and WebSocket client
-│   ├── package.json         # React 18, Vite, Tailwind, Leaflet, Recharts
-│   └── vite.config.js       # Vite proxy config (/api -> localhost:8000)
-├── ml_models/               # BaseLocationPredictor adapter contract & ML guide
-├── scripts/
-│   ├── seed_db.py           # Seeds 40 Bengaluru venues & 5 demo personas
-│   ├── data_pipeline.py     # Sessionizer, temporal split, and feature store compiler
-│   └── load_test.py         # Concurrent asyncio load tester with SLA reporter
-├── docs/                    # Architecture, API contract, Load test report, Security docs
-├── start_dev.sh             # 1-Click launcher for macOS / Linux
-├── start_dev.bat            # 1-Click launcher for Windows
-└── README.md                # System documentation
+│   │   ├── components/      # auth, common, dashboard, insights, layout, map, map3d, predict
+│   │   ├── context/         # AuthContext, ThemeContext, ToastContext, WebSocketContext
+│   │   ├── pages/           # Login, Register, HistoryMap, Prediction, Dashboard, Insights, Privacy
+│   │   ├── services/        # Fetch API client (api.js) & wiretap inspector
+│   │   └── utils/           # Geo bounds & mobility analytics helpers
+│   ├── .env.example         # Frontend environment variable template
+│   └── package.json         # Frontend npm dependencies
+├── ml_models/               # Pluggable adapter contract & v3.0 ensemble artifacts
+│   ├── artifacts/v3_ensemble/ # gru_model.pt, markov_user_tables.npz, xgb_model.ubj (Git LFS), metadata
+│   ├── adapter.py           # BaseLocationPredictor abstract interface
+│   ├── ensemble_adapter.py  # v3.0 Ensemble (XGBoost + PyTorch GRU + Markov-User blend)
+│   ├── features_v3.py       # Feature extraction helpers
+│   └── README.md            # ML integration & Git LFS guide
+├── report/                  # Vue 3 technical project report site
+├── slides/                  # Offline HTML presentation deck & PDF exports
+├── scripts/                 # DB seeding, data pipeline, accuracy verification, load testing, audits
+├── docs/                    # Architecture, API contract, claim ledger, load test & security docs
+├── api/ & web/              # Earlier lightweight Vercel/PostgreSQL scaffold (reference only)
+├── start_dev.sh             # 1-Click dev launcher for macOS / Linux
+├── start_dev.bat            # 1-Click dev launcher for Windows
+├── .gitattributes           # Git LFS tracking rules (*.ubj)
+├── LICENSE                  # MIT License
+└── README.md                # Project documentation
 ```
+
+---
+
+## Prerequisites
+
+- **Python 3.10+** (`python3 --version`)
+- **Node.js 18+** and **npm** (`node -v`, `npm -v`)
+- **Git LFS** (`git lfs version`) — required to download the 72 MB XGBoost artifact (`ml_models/artifacts/v3_ensemble/xgb_model.ubj`)
+
+After cloning:
+```bash
+git lfs install
+git lfs pull
+```
+
+---
+
+## Setup & Run Instructions
+
+### Option A: 1-Click Local Launch
+
+**macOS / Linux:**
+```bash
+./start_dev.sh
+```
+This checks Python/Node, provisions `backend/.venv` and `frontend/node_modules` if missing, runs Alembic migrations and seeds demo data when `backend/next_location.db` is absent, and starts FastAPI (`:8000`) + Vite (`:5173`).
+
+**Windows:**
+```cmd
+start_dev.bat
+```
+
+### Option B: Manual Service Setup
+
+#### 1. Backend (`backend/`, port `8000`)
+```bash
+python3 -m venv backend/.venv
+source backend/.venv/bin/activate
+pip install -r backend/requirements.txt
+cp backend/.env.example backend/.env
+```
+Start the API from the repository root:
+```bash
+uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+#### 2. Frontend (`frontend/`, port `5173`)
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+Open [http://localhost:5173](http://localhost:5173).
+
+#### 3. Technical Report Site (`report/`, port `5180`, optional)
+```bash
+cd report
+npm install
+npm run dev
+```
+
+---
+
+## Database Setup & Seeding
+
+The backend uses SQLite (`backend/next_location.db`) managed with Alembic (`backend/alembic.ini`).
+
+```bash
+cd backend
+../backend/.venv/bin/alembic upgrade head
+cd ..
+backend/.venv/bin/python scripts/seed_db.py
+```
+
+`scripts/seed_db.py` seeds 40 Bengaluru venues and 5 demo accounts (password: `password123`):
+
+| User ID | Email | Persona / Neighborhood | Primary Trajectory Pattern |
+| :---: | :--- | :--- | :--- |
+| **1** | `aarav@demo.local` | Daily Commuter (Indiranagar) | Home → Metro → Office → Cafe → Home |
+| **2** | `maya@demo.local` | University Student (Jayanagar) | Home → University → Books → Cafe → Home |
+| **3** | `rohan@demo.local` | Remote Developer (Koramangala) | Home → Co-working → Cafe → Gym → Home |
+| **4** | `priya@demo.local` | Fitness & Cafe Enthusiast (HSR Layout) | Home → Gym → Cafe → Office → Home |
+| **5** | `coldstart@demo.local` | Cold-Start Persona (Zero History) | No seeded check-in history |
+
+> Note: Raw Foursquare NYC/TKY datasets (`data/raw/`) are excluded from git; if present locally, `scripts/import_foursquare_subset.py` and `scripts/data_pipeline.py` can populate extended benchmark splits.
+
+---
+
+## Machine Learning Model (`ml_models/`)
+
+- **Active Default (`v3.0`)**: `EnsembleLocationPredictor` in [ml_models/ensemble_adapter.py](ml_models/ensemble_adapter.py) combines:
+  - XGBoost GBDT (`ml_models/artifacts/v3_ensemble/xgb_model.ubj`, ~72 MB, tracked with **Git LFS**)
+  - PyTorch GRU (`ml_models/artifacts/v3_ensemble/gru_model.pt`, ~785 KB)
+  - Personalized Markov + User tables (`ml_models/artifacts/v3_ensemble/markov_user_tables.npz`, ~1.0 MB)
+- **Selectable Baselines**: `v2.0` (`EnsembleRoutineAdapter`) and `v1.0` (`StatisticalMarkovAdapter`) in `ml_models/adapter.py`.
+- **Input / Output**: Accepts 30 context/user features + 7 per-candidate features (`37` total) over a 600-venue NYC/Tokyo vocabulary (`place_index.json`), returning Top-K calibrated venue probabilities, H3 cells, distances, and top-4 feature attributions.
+- **Verification**:
+  ```bash
+  backend/.venv/bin/python scripts/verify_package_loads.py
+  backend/.venv/bin/python scripts/verify_model_accuracy.py
+  ```
+See [ml_models/README.md](ml_models/README.md) for the pluggable adapter contract and retraining/export steps.
+
+---
+
+## API Endpoints
+
+Mounted at `/`, `/api`, and `/api/v1` (interactive Swagger docs at [http://localhost:8000/docs](http://localhost:8000/docs)):
+
+| Group | Method & Path | Description |
+| :--- | :--- | :--- |
+| **Health** | `GET /`, `GET /health` | Service metadata & health check |
+| **Auth** | `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `GET /auth/demo-users`, `POST /auth/demo-switch/{user_id}` | Registration, JWT login, demo account switching |
+| **Check-ins** | `POST /checkin`, `GET /history/{user_id}`, `GET /history/{user_id}/export` | Log check-ins, query history, anonymized CSV export |
+| **Places** | `GET /places/search`, `GET /places/nearby`, `GET /places/categories` | Venue search, spatial proximity, category counts |
+| **Predictions & Ops** | `POST /predict`, `POST /predict/batch`, `GET /predict/batch/{job_id}`, `POST /feedback` | Real-time/batch Top-K predictions & feedback |
+| **Metrics & Admin** | `GET /metrics`, `GET /metrics/error-analysis`, `GET /admin/models`, `POST /admin/model-version`, `POST /admin/retrain-trigger`, `GET /admin/retrain-status` | Model registry switching, benchmarks & error breakdown |
+| **Telemetry & Drift** | `GET /system/telemetry`, `GET /system/drift`, `GET /system/errors` | Latency percentiles, feature drift, recent errors |
+| **Privacy** | `GET /privacy/consent`, `PUT /privacy/consent`, `DELETE /privacy/my-data` | DPDP consent & data deletion |
+| **WebSocket** | `WS /ws/location/{user_id}` | Live location & check-in broadcast stream |
+
+---
+
+## Verification & Testing
+
+- **Backend pytest suite**: `backend/.venv/bin/pytest -v`
+- **Frontend unit tests & production build**: `cd frontend && npx vitest run && npm run build`
+- **Load test**: `backend/.venv/bin/python scripts/load_test.py --base-url http://127.0.0.1:8000 --users 15 --requests 90 --save-report docs/LOAD_TEST_REPORT.md` (see [docs/LOAD_TEST_REPORT.md](docs/LOAD_TEST_REPORT.md))
+
+---
+
+## Deployment Notes
+
+- The primary `backend/` + `frontend/` app is designed for local single-node execution using SQLite WAL mode. If deploying behind a reverse proxy or hosting platform:
+  - Generate a strong `JWT_SECRET_KEY`, set `APP_ENV=prod` (or `BCRYPT_ROUNDS=12`), and restrict `CORS_ORIGINS` to your deployed frontend origin.
+  - Set `VITE_API_BASE_URL` and `VITE_WS_URL` in `frontend/.env` to match the public API origin.
+  - Ensure `git lfs pull` runs during build/deploy so `ml_models/artifacts/v3_ensemble/xgb_model.ubj` is materialized rather than an LFS pointer file.
+- An earlier serverless reference scaffold (`api/` + `web/`) includes `vercel.json` configs and `.env.example` templates for PostgreSQL/Supabase deployments.
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE).

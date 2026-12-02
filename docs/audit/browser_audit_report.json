@@ -1,64 +1,40 @@
 {
-  "timestamp": "2026-11-28T15:58:42Z",
-  "loops_completed": 1,
+  "timestamp": "2026-11-28T16:55:12Z",
+  "loops_completed": 5,
   "initial_metrics": {
-    "heap_mb": 26.93,
-    "dom_nodes": 838,
+    "heap_mb": 28.69,
+    "dom_nodes": 946,
     "canvases": 2
   },
   "final_metrics": {
-    "heap_mb": 70.67,
-    "dom_nodes": 7983,
+    "heap_mb": 141.49,
+    "dom_nodes": 168863,
     "canvases": 2
   },
   "open_websocket_count": 1,
   "cold_route_latencies_ms": {
-    "/map": 15804.6,
-    "/predict": 13315.6,
-    "/dashboard": 3848.5,
-    "/insights": 515.5
+    "/map": 586.8,
+    "/predict": 198.6,
+    "/dashboard": 1279.1,
+    "/insights": 237.3
   },
   "warm_route_averages_ms": {
-    "/map": 698.6
+    "/map": 212.8,
+    "/predict": 314.9,
+    "/dashboard": 537.8,
+    "/insights": 128.4
   },
   "warm_route_p95_ms": {
-    "/map": 698.6
+    "/map": 529.5,
+    "/predict": 443.9,
+    "/dashboard": 1017.9,
+    "/insights": 141.8
   },
   "console_errors_count": 0,
   "console_errors": [],
-  "console_warnings_count": 12,
+  "console_warnings_count": 42,
   "console_warnings": [
     {
-      "loop": "c1_predict",
-      "page": "http://localhost:5173/map",
-      "text": "layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
-    },
-    {
-      "loop": "c1_predict",
-      "page": "http://localhost:5173/map",
-      "text": "layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
-    },
-    {
-      "loop": "c1_predict",
-      "page": "http://localhost:5173/map",
-      "text": "layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
-    },
-    {
-      "loop": "c1_predict",
-      "page": "http://localhost:5173/map",
-      "text": "layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
-    },
-    {
-      "loop": "c1_predict",
-      "page": "http://localhost:5173/map",
-      "text": "layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
-    },
-    {
-      "loop": "c1_predict",
-      "page": "http://localhost:5173/map",
-      "text": "layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
-    },
-    {
       "loop": "c1_dashboard",
       "page": "http://localhost:5173/dashboard",
       "text": "layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
@@ -74,37 +50,105 @@
       "text": "layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
     },
     {
-      "loop": "c1_map_return",
+      "loop": "c2_predict",
+      "page": "http://localhost:5173/predict",
+      "text": "layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c2_predict",
+      "page": "http://localhost:5173/predict",
+      "text": "layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c2_predict",
+      "page": "http://localhost:5173/predict",
+      "text": "WARNING: Too many active WebGL contexts. Oldest context will be lost."
+    },
+    {
+      "loop": "c2_predict",
+      "page": "http://localhost:5173/predict",
+      "text": "WARNING: Too many active WebGL contexts. Oldest context will be lost."
+    },
+    {
+      "loop": "c2_predict",
+      "page": "http://localhost:5173/predict",
+      "text": "WARNING: Too many active WebGL contexts. Oldest context will be lost."
+    },
+    {
+      "loop": "c2_dashboard",
+      "page": "http://localhost:5173/dashboard",
+      "text": "layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c2_dashboard",
+      "page": "http://localhost:5173/dashboard",
+      "text": "layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c2_dashboard",
+      "page": "http://localhost:5173/dashboard",
+      "text": "layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+    },
+    {
+      "loop": "c2_map_return",
+      "page": "http://localhost:5173/map",
+      "text": "WARNING: Too many active WebGL contexts. Oldest context will be lost."
+    },
+    {
+      "loop": "c2_map_return",
+      "page": "http://localhost:5173/map",
+      "text": "WARNING: Too many active WebGL contexts. Oldest context will be lost."
+    },
+    {
+      "loop": "c2_map_return",
+      "page": "http://localhost:5173/map",
+      "text": "WARNING: Too many active WebGL contexts. Oldest context will be lost."
+    },
+    {
+      "loop": "c2_map_return",
+      "page": "http://localhost:5173/map",
+      "text": "WARNING: Too many active WebGL contexts. Oldest context will be lost."
+    },
+    {
+      "loop": "c2_map_return",
       "page": "http://localhost:5173/map",
       "text": "layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
     },
     {
-      "loop": "c1_map_return",
+      "loop": "c2_map_return",
       "page": "http://localhost:5173/map",
       "text": "layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
     },
     {
-      "loop": "c1_map_return",
+      "loop": "c3_map_return",
       "page": "http://localhost:5173/map",
-      "text": "layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
+      "text": "WARNING: Too many active WebGL contexts. Oldest context will be lost."
+    },
+    {
+      "loop": "c3_map_return",
+      "page": "http://localhost:5173/map",
+      "text": "WARNING: Too many active WebGL contexts. Oldest context will be lost."
+    },
+    {
+      "loop": "c3_map_return",
+      "page": "http://localhost:5173/map",
+      "text": "layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false."
     }
   ],
   "failed_requests_count": 0,
   "failed_requests": [],
-  "duplicate_requests_count": 6,
+  "duplicate_requests_count": 14,
   "duplicate_requests_sample": {
     "login": {
       "http://localhost:8000/auth/demo-users": 3,
       "http://localhost:8000/health": 2,
-      "http://localhost:8000/history/1?limit=1&offset=0": 2,
+      "http://localhost:8000/history/10?limit=1&offset=0": 2,
       "http://localhost:8000/predict": 3
     },
     "c1_map": {
-      "http://localhost:8000/history/1?limit=150&offset=0": 2
+      "http://localhost:8000/history/10?limit=150&offset=0": 2
     },
     "c1_predict": {
-      "http://localhost:8000/health": 2,
-      "http://localhost:8000/history/1?limit=1&offset=0": 2,
       "http://localhost:8000/predict": 3
     },
     "c1_dashboard": {
@@ -117,98 +161,181 @@
       "http://localhost:8000/system/errors?limit=30": 2
     },
     "c1_insights": {
-      "http://localhost:8000/history/1?limit=1000&offset=0": 2
+      "http://localhost:8000/history/10?limit=1000&offset=0": 2
     },
-    "c1_map_return": {
-      "http://localhost:8000/history/1?limit=150&offset=0": 2
+    "c2_predict": {
+      "http://localhost:8000/predict": 3
+    },
+    "c2_dashboard": {
+      "http://localhost:8000/metrics": 2,
+      "http://localhost:8000/system/telemetry": 2,
+      "http://localhost:8000/admin/models": 2,
+      "http://localhost:8000/admin/retrain-status": 2,
+      "http://localhost:8000/system/drift": 2,
+      "http://localhost:8000/metrics/error-analysis": 2,
+      "http://localhost:8000/system/errors?limit=30": 2
+    },
+    "c3_predict": {
+      "http://localhost:8000/predict": 3
+    },
+    "c3_dashboard": {
+      "http://localhost:8000/metrics": 2,
+      "http://localhost:8000/system/telemetry": 2,
+      "http://localhost:8000/admin/models": 2,
+      "http://localhost:8000/system/drift": 2,
+      "http://localhost:8000/metrics/error-analysis": 2,
+      "http://localhost:8000/system/errors?limit=30": 2
+    },
+    "c4_predict": {
+      "http://localhost:8000/predict": 3
+    },
+    "c4_dashboard": {
+      "http://localhost:8000/metrics": 2,
+      "http://localhost:8000/system/telemetry": 2,
+      "http://localhost:8000/admin/models": 2,
+      "http://localhost:8000/admin/retrain-status": 2,
+      "http://localhost:8000/system/drift": 2,
+      "http://localhost:8000/metrics/error-analysis": 2,
+      "http://localhost:8000/system/errors?limit=30": 2
+    },
+    "c5_predict": {
+      "http://localhost:8000/history/10?limit=1&offset=0": 2,
+      "http://localhost:8000/predict": 2
+    },
+    "c5_dashboard": {
+      "http://localhost:8000/metrics": 2,
+      "http://localhost:8000/system/telemetry": 2,
+      "http://localhost:8000/admin/models": 2,
+      "http://localhost:8000/admin/retrain-status": 2,
+      "http://localhost:8000/system/drift": 2,
+      "http://localhost:8000/metrics/error-analysis": 2,
+      "http://localhost:8000/system/errors?limit=30": 2
+    },
+    "c5_map_return": {
+      "http://localhost:8000/history/10?limit=150&offset=0": 2
     }
   },
-  "long_tasks_over_100ms_count": 22,
+  "long_tasks_over_100ms_count": 14,
   "long_tasks_sample": [
     {
-      "duration": 194,
-      "startTime": 3658,
-      "path": "/login"
-    },
-    {
-      "duration": 161,
-      "startTime": 9892,
-      "path": "/login"
-    },
-    {
-      "duration": 139,
-      "startTime": 11861,
+      "duration": 129,
+      "startTime": 1099,
       "path": "/predict"
     },
     {
-      "duration": 265,
-      "startTime": 13194,
+      "duration": 154,
+      "startTime": 1416,
       "path": "/predict"
     },
     {
-      "duration": 306,
-      "startTime": 13512,
+      "duration": 104,
+      "startTime": 1626,
       "path": "/predict"
     },
     {
-      "duration": 183,
-      "startTime": 14705,
-      "path": "/predict"
-    },
-    {
-      "duration": 620,
-      "startTime": 15952,
-      "path": "/predict"
-    },
-    {
-      "duration": 1100,
-      "startTime": 16573,
-      "path": "/predict"
-    },
-    {
-      "duration": 172,
-      "startTime": 17674,
-      "path": "/predict"
-    },
-    {
-      "duration": 208,
-      "startTime": 22649,
+      "duration": 115,
+      "startTime": 2277,
       "path": "/map"
     },
     {
-      "duration": 125,
-      "startTime": 23362,
-      "path": "/map"
+      "duration": 116,
+      "startTime": 9187,
+      "path": "/predict"
     },
     {
-      "duration": 261,
-      "startTime": 23540,
-      "path": "/map"
+      "duration": 147,
+      "startTime": 9380,
+      "path": "/predict"
     },
     {
-      "duration": 107,
-      "startTime": 25150,
-      "path": "/map"
-    },
-    {
-      "duration": 153,
-      "startTime": 38427,
-      "path": "/map"
+      "duration": 103,
+      "startTime": 9945,
+      "path": "/predict"
     },
     {
       "duration": 132,
-      "startTime": 42353,
+      "startTime": 12698,
       "path": "/predict"
+    },
+    {
+      "duration": 219,
+      "startTime": 14134,
+      "path": "/dashboard"
+    },
+    {
+      "duration": 336,
+      "startTime": 14353,
+      "path": "/dashboard"
+    },
+    {
+      "duration": 134,
+      "startTime": 14869,
+      "path": "/dashboard"
+    },
+    {
+      "duration": 184,
+      "startTime": 18026,
+      "path": "/dashboard"
+    },
+    {
+      "duration": 308,
+      "startTime": 18210,
+      "path": "/dashboard"
+    },
+    {
+      "duration": 147,
+      "startTime": 18690,
+      "path": "/dashboard"
     }
   ],
   "journey_stats": [
     {
       "cycle": 1,
-      "duration_ms": 48366.2,
+      "duration_ms": 4201.5,
       "open_ws": 1,
       "memory": {
-        "heap_mb": 58.42,
-        "dom_nodes": 7983,
+        "heap_mb": 36.16,
+        "dom_nodes": 4366,
+        "canvases": 2
+      }
+    },
+    {
+      "cycle": 2,
+      "duration_ms": 2560.2,
+      "open_ws": 1,
+      "memory": {
+        "heap_mb": 41.36,
+        "dom_nodes": 7422,
+        "canvases": 2
+      }
+    },
+    {
+      "cycle": 3,
+      "duration_ms": 3329.6,
+      "open_ws": 1,
+      "memory": {
+        "heap_mb": 56.54,
+        "dom_nodes": 11495,
+        "canvases": 2
+      }
+    },
+    {
+      "cycle": 4,
+      "duration_ms": 4156.9,
+      "open_ws": 1,
+      "memory": {
+        "heap_mb": 88.53,
+        "dom_nodes": 88645,
+        "canvases": 2
+      }
+    },
+    {
+      "cycle": 5,
+      "duration_ms": 3476.4,
+      "open_ws": 1,
+      "memory": {
+        "heap_mb": 140.32,
+        "dom_nodes": 168863,
         "canvases": 2
       }
     }
