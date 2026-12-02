@@ -83,3 +83,9 @@ Thumbs.db
 /data/
 archive/
 
+# Audit and planning artifacts
+FEATURES_INVENTORY.md
+ISSUES_INDEX.md
+.issue-drafts/
+
+
