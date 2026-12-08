@@ -321,6 +321,9 @@ def predict_next_location(
         for p in preds
     ]
 
+    combined_cold_start = bool(
+        f_res.is_cold_start or (preds and preds[0].get("is_cold_start"))
+    )
     response_dict = {
         "prediction_id": pred_log.id,
         "user_id": request.user_id,
@@ -328,7 +331,7 @@ def predict_next_location(
         "model_version": model_version,
         "ab_variant": ab_variant,
         "latency_ms": elapsed_ms,
-        "is_cold_start": bool(f_res.is_cold_start or (preds and preds[0].get("is_cold_start"))),
+        "is_cold_start": combined_cold_start,
         "cache_hit": False,
         "weather_source": getattr(f_res, "weather_source", "offline_default"),
         "predictions": [p.model_dump() for p in pred_items],
@@ -346,7 +349,7 @@ def predict_next_location(
         model_version=model_version,
         ab_variant=ab_variant,
         latency_ms=elapsed_ms,
-        is_cold_start=f_res.is_cold_start,
+        is_cold_start=combined_cold_start,
         cache_hit=False,
         weather_source=getattr(f_res, "weather_source", "offline_default"),
         predictions=pred_items,
