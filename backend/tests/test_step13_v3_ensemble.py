@@ -2,7 +2,14 @@
 backend/tests/test_step13_v3_ensemble.py
 Unit and integration tests for the v3.0 3-way ensemble (XGBoost, GRU, Markov+User).
 """
+from types import SimpleNamespace
+
 import pytest
+
+from backend.app.api.routes import predictions as predictions_route
+from backend.app.core.cache import prediction_cache
+from backend.app.schemas.prediction import PredictRequest
+from backend.app.services.feature_builder import FeatureBuilderResult
 from backend.app.services.model_registry import ModelRegistry
 from ml_models.ensemble_adapter import EnsembleLocationPredictor
 
@@ -57,6 +64,105 @@ def test_v3_ensemble_cold_start_fallback():
     assert len(preds) == 5
     assert preds[0]["is_cold_start"] is True
     assert "Outside model coverage" in preds[0]["fallback_reason"]
+
+
+@pytest.mark.parametrize(
+    ("feature_cold_start", "prediction_cold_start", "expected"),
+    [
+        pytest.param(False, True, True, id="out-of-vocabulary-venue"),
+        pytest.param(False, False, False, id="in-vocabulary-venue"),
+        pytest.param(True, True, True, id="zero-check-in-user"),
+    ],
+)
+def test_predict_cold_start_flag_matches_cached_response(
+    monkeypatch, feature_cold_start, prediction_cold_start, expected
+):
+    """Keep first and cached flags aligned for OOV, in-vocab, and new users."""
+    user_id = 987654 + int(feature_cold_start) * 10 + int(prediction_cold_start)
+    prediction_cache.clear()
+
+    class FakeQuery:
+        def filter(self, *_args):
+            return self
+
+        def first(self):
+            return SimpleNamespace(name="Bengaluru demo user")
+
+    class FakeSession:
+        def query(self, _model):
+            return FakeQuery()
+
+        def add(self, _record):
+            pass
+
+        def commit(self):
+            pass
+
+    class FakePredictionLog:
+        id = 123
+
+        def __init__(self, **_kwargs):
+            pass
+
+    class OutOfVocabularyModel:
+        model_name = "ensemble_3way"
+        model_version = "v3.0"
+
+        def predict(self, *_args, **_kwargs):
+            return predictions
+
+    predictions = [
+        {
+            "place_id": "bengaluru-test-venue",
+            "name": "Bengaluru venue",
+            "category": "Unknown",
+            "lat": 12.9716,
+            "lon": 77.5946,
+            "h3_cell": "test-cell",
+            "prob": 1.0,
+            "distance_km": 0.0,
+            "explanations": [],
+            "is_cold_start": prediction_cold_start,
+        }
+    ]
+
+    feature_result = FeatureBuilderResult(
+        is_cold_start=feature_cold_start,
+        context_features={"current_place_id": "bengaluru-oov-venue"},
+        candidate_features={},
+    )
+    monkeypatch.setattr(predictions_route, "PredictionLog", FakePredictionLog)
+    monkeypatch.setattr(
+        predictions_route.FeatureBuilder, "get_candidate_places", lambda _db: ([], {})
+    )
+    monkeypatch.setattr(
+        predictions_route.FeatureBuilder,
+        "build_features",
+        lambda **_kwargs: feature_result,
+    )
+    monkeypatch.setattr(
+        predictions_route.model_registry,
+        "get_model",
+        lambda _version: OutOfVocabularyModel(),
+    )
+    monkeypatch.setattr(
+        predictions_route,
+        "cold_start_predict",
+        lambda *_args, **_kwargs: predictions,
+    )
+
+    request = PredictRequest(user_id=user_id, top_k=1, model_override="v3.0")
+    db = FakeSession()
+    try:
+        first = predictions_route.predict_next_location(request, db=db)
+        cached = predictions_route.predict_next_location(request, db=db)
+
+        assert first.is_cold_start is expected
+        assert first.cache_hit is False
+        assert cached.is_cold_start is expected
+        assert cached.cache_hit is True
+    finally:
+        prediction_cache.clear()
 
 
 def test_model_registry_hot_swap_v3():
